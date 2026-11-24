@@ -28,6 +28,13 @@ internal class GroupJoinManager
             {
                 expiredWindows.Add(value);
             }
+#if EVOS
+            // custom Pending invites
+            else
+            {
+                value.TrySpawnPendingPopup();
+            }
+#endif
         }
 
         expiredWindows.ForEach(delegate(GroupRequestWindow p) { p.CleanupWindow(); });

@@ -92,6 +92,12 @@ public class UIDialogPopupManager : UIScene
 		return s_instance;
 	}
 
+#if EVOS
+	// custom Pending invites: the scene is reloaded on client state changes,
+	// Ready stays true after the first load and m_openBoxes is only created in Start
+	internal static bool IsAvailable => s_instance != null && s_instance.m_openBoxes != null;
+#endif
+	
 	public override SceneType GetSceneType()
 	{
 		return SceneType.DialogPopups;

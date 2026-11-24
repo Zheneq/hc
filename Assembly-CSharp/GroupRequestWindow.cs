@@ -12,8 +12,25 @@ internal class GroupRequestWindow
     {
         m_request = request;
         m_expiration = DateTime.UtcNow + request.ExpirationTime;
+#if EVOS
+        TrySpawnPendingPopup();
+#else
         SpawnNewPopup();
+#endif
     }
+
+#if EVOS
+    // custom Pending invites: if the request arrives while the dialog scene is being reloaded, show the popup once it is available
+    internal void TrySpawnPendingPopup()
+    {
+        if (!m_done
+            && ReferenceEquals(m_dialogBox, null)
+            && UIDialogPopupManager.IsAvailable)
+        {
+            SpawnNewPopup();
+        }
+    }
+#endif
 
     private void SpawnNewPopup()
     {
@@ -54,7 +71,14 @@ internal class GroupRequestWindow
         }
 
         MarkDone();
-        m_dialogBox.Close();
+#if EVOS
+        if (m_dialogBox != null && UIDialogPopupManager.IsAvailable)
+        {
+#endif
+            m_dialogBox.Close();
+#if EVOS
+        }
+#endif
         GroupJoinManager.Get().SendGroupConfirmation(GroupInviteResponseType.OfferExpired, m_request);
     }
 
