@@ -134,7 +134,7 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     public float m_stealthParameterStopPKFX = 0.25f;
     [Header("-- Reference to anim events and state info, saved by editor --")]
     public ActorModelAnimData m_savedAnimData;
-    
+
     private string m_stealthReplacementShaderStr;
     private Shader m_stealthReplacementShader;
     private bool m_stealthPKFXStopped;
@@ -144,7 +144,7 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     public float m_stealthMoveHightlightFadeDuration = 0.3f;
     public float m_stealthMoveStoppedHightlightFadeDuration = 2f;
     public float m_stealthBrokenEaseDuration = 12f;
-    
+
     private float m_stealthStoppedPlaneOffset = 0.75f;
     private EasedOutFloat m_stealthFadeParameter = new EasedOutFloat(0f);
     private EasedFloat m_stealthBrushParameter = new EasedFloat(0f);
@@ -184,7 +184,7 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     private List<Color[]> m_rendererDefaultColors;
     private Dictionary<string, List<Material[]>> m_appearanceNameToCachedRendererMaterials =
         new Dictionary<string, List<Material[]>>();
-    
+
     private Rigidbody[] m_activeRigidbodies;
     private bool m_dirtyRenderersCache;
     private bool m_attemptedToCreateBaseCircle;
@@ -204,6 +204,14 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     private float m_lastAnimatorRandomSetTime;
     private List<float> m_cachedRendererAlphas;
 
+#if !VANILLA
+    // custom - ragdoll physics guard limits, see FixedUpdate
+    // far above anything a legit ragdoll does, far below float overflow
+    private const float c_ragdollMaxCoord = 10000f;
+    private const float c_ragdollMaxSpeed = 1000f;
+    private const float c_ragdollMaxAngularSpeed = 1000f;
+#endif
+
     private static int[] s_stealthMaterialPlaneVectorIDs = new int[4];
     internal static int s_materialPropertyIDTeam;
     private static int s_materialPropertyIDStealthFade;
@@ -215,7 +223,7 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     private static int materialColorProperty;
     private static int materialOutlineProperty;
     private static int materialOutlineColorProperty;
-    
+
     private Rigidbody m_cachedRigidbodyForRagdollImpulse;
     private GameObject m_masterSkinVfxInst;
 
@@ -1680,8 +1688,10 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
             }
             else if (m_stealthPKFXStopped
                      && !isStealthFadeOn
-                     && (m_stealthBrushTransitionParameter.GetEndValue() == 1f || m_stealthBrokenParameter.GetEndValue() == 1f)
-                     && 1f - Mathf.Max(m_stealthBrushTransitionParameter, m_stealthBrokenParameter) <= m_stealthParameterStartPKFX)
+                     && (m_stealthBrushTransitionParameter.GetEndValue() == 1f
+                         || m_stealthBrokenParameter.GetEndValue() == 1f)
+                     && 1f - Mathf.Max(m_stealthBrushTransitionParameter, m_stealthBrokenParameter)
+                     <= m_stealthParameterStartPKFX)
             {
                 RestartPopcornFXPlayOnStart();
             }
@@ -1884,6 +1894,122 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
         return 0f;
     }
 
+#if !VANILLA
+    // custom - PhysX (Unity 5.6) crashes the client in the scene query pruner (sortBoxes/classifyBoxes,
+    // called from fetchResults in FixedUpdate) when an enabled collider has non-finite bounds.
+    // So never start ragdoll physics from a broken pose, and freeze a ragdoll before a physics step
+    // if it is running away, before its values overflow.
+    private static bool IsSane(float value, float limit)
+    {
+        return !float.IsNaN(value)
+               && value <= limit
+               && value >= -limit;
+    }
+
+    private static bool IsSane(Vector3 v, float limit)
+    {
+        return IsSane(v.x, limit)
+               && IsSane(v.y, limit)
+               && IsSane(v.z, limit);
+    }
+
+    private static bool IsSane(Quaternion q)
+    {
+        return IsSane(q.x, 2f)
+               && IsSane(q.y, 2f)
+               && IsSane(q.z, 2f)
+               && IsSane(q.w, 2f);
+    }
+
+    // custom
+    private static bool IsRagdollPoseSane(Rigidbody[] rigidbodies, out string badBodyInfo)
+    {
+        foreach (Rigidbody rigidbody in rigidbodies)
+        {
+            if (rigidbody == null)
+            {
+                continue;
+            }
+
+            Transform t = rigidbody.transform;
+            if (!IsSane(t.position, c_ragdollMaxCoord)
+                || !IsSane(t.rotation)
+                || !IsSane(t.lossyScale, c_ragdollMaxCoord))
+            {
+                badBodyInfo =
+                    $"bone {rigidbody.name} pos {t.position.ToString("F3")} rot {t.rotation.ToString("F3")} scale {t.lossyScale.ToString("F3")}";
+                return false;
+            }
+        }
+
+        badBodyInfo = null;
+        return true;
+    }
+
+    // custom
+    private void ReportRagdollPhysicsGuard(string reason, string details)
+    {
+        string actorName = m_parentActorData != null
+            ? m_parentActorData.DebugNameString()
+            : gameObject.name;
+        string characterType = m_parentActorData != null
+            ? m_parentActorData.m_characterType.ToString()
+            : gameObject.name;
+        // second line has no player names so that client error reports group by character and reason
+        Log.Error(
+            $"Ragdoll physics guard: {reason} on {actorName}, {details}\n"
+            + $"Ragdoll physics guard: {reason} on {characterType}");
+    }
+
+    // custom
+    private void FreezeRagdollPhysics()
+    {
+        foreach (Rigidbody rigidbody in GetComponentsInChildren<Rigidbody>())
+        {
+            rigidbody.isKinematic = true;
+            rigidbody.detectCollisions = false;
+        }
+
+        foreach (Collider collider in GetComponentsInChildren<Collider>())
+        {
+            collider.enabled = false;
+        }
+
+        m_activeRigidbodies = null;
+    }
+
+    // custom - runs before each physics step
+    private void FixedUpdate()
+    {
+        if (m_activeRigidbodies == null)
+        {
+            return;
+        }
+
+        foreach (Rigidbody rigidbody in m_activeRigidbodies)
+        {
+            if (rigidbody == null || rigidbody.isKinematic) // kinematic = already handled by the guard in Update
+            {
+                continue;
+            }
+
+            Vector3 position = rigidbody.position;
+            Vector3 velocity = rigidbody.velocity;
+            Vector3 angularVelocity = rigidbody.angularVelocity;
+            if (!IsSane(position, c_ragdollMaxCoord)
+                || !IsSane(velocity, c_ragdollMaxSpeed)
+                || !IsSane(angularVelocity, c_ragdollMaxAngularSpeed))
+            {
+                ReportRagdollPhysicsGuard(
+                    "runaway ragdoll frozen",
+                    $"bone {rigidbody.name} pos {position.ToString("F3")} vel {velocity.ToString("F3")} angVel {angularVelocity.ToString("F3")}");
+                FreezeRagdollPhysics();
+                return;
+            }
+        }
+    }
+#endif
+
     internal void EnableRagdoll(bool ragDollOn, ImpulseInfo impulseInfo = null)
     {
         Animator modelAnimator = GetModelAnimator();
@@ -1904,6 +2030,18 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
         int deadActorLayer = LayerMask.NameToLayer("DeadActor");
         int actorLayer = LayerMask.NameToLayer("Actor");
         Rigidbody[] rigidbodies = gameObject.GetComponentsInChildren<Rigidbody>();
+
+#if !VANILLA
+        // custom - visual death still happens (animator off), but a broken pose is never handed to PhysX
+        bool isBadRagdollPose = false;
+        if (ragDollOn && !IsRagdollPoseSane(rigidbodies, out string badBodyInfo))
+        {
+            ReportRagdollPhysicsGuard("ragdoll not simulated, bad pose", badBodyInfo);
+            ragDollOn = false;
+            isBadRagdollPose = true;
+        }
+#endif
+
         foreach (Rigidbody rigidbody in rigidbodies)
         {
             rigidbody.isKinematic = !ragDollOn;
@@ -1927,7 +2065,12 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
 
         if (m_rendererBoundsApproxCollider != null)
         {
+#if !VANILLA
+            // custom - still a death without ragdoll physics, so turn the bounds collider off like a ragdoll does
+            m_rendererBoundsApproxCollider.enabled = !ragDollOn && !isBadRagdollPose;
+#else
             m_rendererBoundsApproxCollider.enabled = !ragDollOn;
+#endif
         }
 
         if (ragDollOn)
