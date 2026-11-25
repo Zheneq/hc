@@ -107,11 +107,11 @@ public class UIPlayerStatus : MonoBehaviour
             ?.GetComponentInChildren<Image>();
         if (background != null)
         {
-            m_abilityBackground = new GameObject("Ability Background");
-            m_abilityBackground.transform.SetParent(gameObject.GetComponent<Transform>(), false);
-            m_abilityBackground.GetComponent<Transform>().SetAsFirstSibling();
-                    
-            Image newImage = m_abilityBackground.AddComponent<Image>();
+            m_abilityBackground = new GameObject("Ability Background", typeof(RectTransform), typeof(Image));
+            m_abilityBackground.transform.SetParent(gameObject.transform, false);
+            m_abilityBackground.transform.SetAsFirstSibling();
+
+            Image newImage = m_abilityBackground.GetComponent<Image>();
             newImage.sprite = background.sprite;
             newImage.type = Image.Type.Sliced;
             newImage.rectTransform.sizeDelta = new Vector2(210, 120);
