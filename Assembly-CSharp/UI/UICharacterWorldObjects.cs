@@ -378,6 +378,14 @@ public abstract class UICharacterWorldObjects : MonoBehaviour
                 (float)slotIndex * 0.1f,
                 delegate(LoadedCharacterSelection loadedCharacter)
                 {
+#if !VANILLA
+                    // custom - the load can outlive this object: subclasses hide the base OnDestroy,
+                    // and CancelLoad misses delayed/waiting loads. Don't touch destroyed rings.
+                    if (this == null)
+                    {
+                        return;
+                    }
+#endif
                     if (UIFrontEnd.Get() == null)
                     {
                         return;
