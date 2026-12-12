@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using UnityEngine.Networking;
 
 // added in rogues
-// TODO SERIALIZATION verify that server and client messages match
 #if SERVER
 public class Failsafe_HurryResolutionPhase : MessageBase
 {
@@ -18,7 +17,7 @@ public class Failsafe_HurryResolutionPhase : MessageBase
 	{
 		writer.Write(m_currentTurn);
 		writer.Write(m_currentAbilityPhaseSbyte);
-		writer.Write(m_playersStillResolving.Count);
+		writer.Write((sbyte)m_playersStillResolving.Count);
 		for (int i = 0; i < m_playersStillResolving.Count; i++)
 		{
 			writer.Write(m_playersStillResolving[i]);
