@@ -4812,9 +4812,7 @@ public class ClientGameManager : MonoBehaviour
 			paymentMethod.isDefault = true;
 			onResponseCallback(new PaymentMethodsResponse
 			{
-				// TODO DECOMP ClientGameManager::RequestPaymentMethods
-				//PaymentMethodList = new PaymentMethodList(),
-				PaymentMethodList = 
+				PaymentMethodList = new PaymentMethodList
 				{
 					IsError = false,
 					PaymentMethods = 
