@@ -6,7 +6,6 @@ using AbilityContextNamespace;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// TODO FIREBORG sequence targets a position (not a square, seemingly laser end) and only targets self
 public class FireborgReactLasers : GenericAbility_Container
 {
     [Serializable]
@@ -305,6 +304,38 @@ public class FireborgReactLasers : GenericAbility_Container
     private bool GetIgnoreLos()
     {
         return (GetTargetSelectComp() as TargetSelect_Laser)?.IgnoreLos() ?? false;
+    }
+
+    // custom
+    // Laser hits are moved into FireborgReactLasersEffect, so the cast only hits the caster.
+    // Targeting the actors in the laser here would make clients complain about sequence targets without hit results.
+    public override List<ServerClientUtils.SequenceStartData> GetAbilityRunSequenceStartDataList(
+        List<AbilityTarget> targets,
+        ActorData caster,
+        ServerAbilityUtils.AbilityRunData additionalData)
+    {
+        AreaEffectUtils.GetActorsInLaser(
+            caster.GetLoSCheckPos(),
+            targets[0].AimDirection,
+            GetLaserRange(),
+            GetLaserWidth(),
+            caster,
+            caster.GetOtherTeams(),
+            GetIgnoreLos(),
+            0,
+            false,
+            true,
+            out Vector3 endPos,
+            null);
+        return new List<ServerClientUtils.SequenceStartData>
+        {
+            new ServerClientUtils.SequenceStartData(
+                (GetTargetSelectComp() as TargetSelect_Laser)?.m_castSequencePrefab,
+                endPos,
+                additionalData.m_abilityResults.HitActorsArray(),
+                caster,
+                additionalData.m_sequenceSource)
+        };
     }
 
     // custom
