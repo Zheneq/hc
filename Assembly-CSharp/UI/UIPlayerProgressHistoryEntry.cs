@@ -76,10 +76,32 @@ public class UIPlayerProgressHistoryEntry : MonoBehaviour
 		m_replayPath = parent.GetReplayFilename(GameServerProcessCode);
 		if (!m_replayPath.IsNullOrEmpty())
 		{
+#if !VANILLA
+			// custom - a broken replay file (e.g. empty after a crash mid-save) used to throw here,
+			// making UIPlayerProgressHistory retry the same chunk every frame
+			try
+			{
+				string json = File.ReadAllText(m_replayPath);
+				Replay replay = JsonUtility.FromJson<Replay>(json);
+				LobbyGameInfo lobbyGameInfo = replay != null && !replay.m_gameInfo_Serialized.IsNullOrEmpty()
+					? JsonUtility.FromJson<LobbyGameInfo>(replay.m_gameInfo_Serialized)
+					: null;
+				UIManager.SetGameObjectActive(
+					m_watchReplay,
+					lobbyGameInfo != null
+					&& lobbyGameInfo.GameConfig != null
+					&& lobbyGameInfo.GameConfig.GameType != GameType.Tutorial);
+			}
+			catch (System.Exception e)
+			{
+				Log.Warning("Failed to read replay {0}: {1}", m_replayPath, e.Message);
+			}
+#else
 			string json = File.ReadAllText(m_replayPath);
 			Replay replay = JsonUtility.FromJson<Replay>(json);
 			LobbyGameInfo lobbyGameInfo = JsonUtility.FromJson<LobbyGameInfo>(replay.m_gameInfo_Serialized);
 			UIManager.SetGameObjectActive(m_watchReplay, lobbyGameInfo.GameConfig.GameType != GameType.Tutorial);
+#endif
 		}
 		m_matchData = entry;
 	}
