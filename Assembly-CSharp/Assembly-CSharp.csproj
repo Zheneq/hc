@@ -2584,6 +2584,7 @@
     <Compile Include="TutorialVersion.cs" />
     <Compile Include="Tutorial_HUD.cs" />
     <Compile Include="UI\ClientUIManager.cs" />
+    <Compile Include="UI\UIVertexHelperTrimmer.cs" />
     <Compile Include="UI\Frontend\FrontEndAnimationEventReceiver.cs" />
     <Compile Include="UI\Frontend\FrontEndButtonSounds.cs" />
     <Compile Include="UI\Frontend\FrontEndCharacterSelectBackgroundScene.cs" />

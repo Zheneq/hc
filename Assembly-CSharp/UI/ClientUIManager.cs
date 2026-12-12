@@ -33,6 +33,11 @@ public class ClientUIManager : MonoBehaviour
         Log.Info("ClientUIManager enabled");
     }
 
+    private void LateUpdate()
+    {
+        UIVertexHelperTrimmer.TrimIfNeeded();
+    }
+
     public void UpdateExtendedCooldownView(List<UIPlayerStatus> icons)
     {
         StartCoroutine(UpdateExtendedCooldownViewAsync(icons));
