@@ -54,6 +54,11 @@ public class ClientUIManager : MonoBehaviour
                 Log.Info($"PLAYERSTATUSICON {i} EXCEPTION: {e}");
             }
             Log.Info($"PLAYERSTATUSICON {i} DONE");
+
+            if (icon.IsActiveDisplay())
+            {
+                yield return null;
+            }
         }
 		
         HUD_UI.Get().m_mainScreenPanel.m_alertDisplay.UpdateExtendedCooldownView();
