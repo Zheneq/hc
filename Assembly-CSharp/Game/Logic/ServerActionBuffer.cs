@@ -2942,18 +2942,21 @@ public class ServerActionBuffer : NetworkBehaviour
 	public bool GatherAbilities(AbilityPriority phase)
 	{
 		List<AbilityRequest> requestsThisPhase = RequestsInPhase(phase).ToList();
-		if (requestsThisPhase.Count == 0)
-		{
-			return false;
-		}
-		
-		Log.Info($"Have {requestsThisPhase.Count} requests in this phase, playing them...");
 
+		// Must run even without evasion requests: barriers/effects/powerups keep their evade movement results
+		// until the next gathering, and stale ones would be sent to clients again as resolution actions
 		if (phase == AbilityPriority.Evasion)
 		{
 			SetupForEvadesPreGathering(requestsThisPhase);
 		}
-		
+
+		if (requestsThisPhase.Count == 0)
+		{
+			return false;
+		}
+
+		Log.Info($"Have {requestsThisPhase.Count} requests in this phase, playing them...");
+
 		foreach (AbilityRequest abilityRequest in requestsThisPhase)
 		{
 			if (abilityRequest.m_caster.GetPassiveData())
