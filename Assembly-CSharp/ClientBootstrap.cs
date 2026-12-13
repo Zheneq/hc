@@ -171,7 +171,10 @@ public class ClientBootstrap : MonoBehaviour
 #if EVOS
         if (HydrogenConfig.Get().StraightPlay
             && AppState.GetCurrent() == AppState_LandingPage.Get()
-            && UIFrontEnd.Get() != null)
+            && UIFrontEnd.Get() != null
+            && ClientGameManager.Get() != null
+            && ClientGameManager.Get().IsReady
+            && ClientGameManager.Get().GroupInfo != null)
         {
             AppState_LandingPage.Get().OnQuickPlayClicked();
             ClientGameManager.Get().GroupInfo.SelectedQueueType = GameType.PvP;
