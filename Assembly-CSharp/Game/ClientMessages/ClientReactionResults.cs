@@ -67,11 +67,25 @@ public class ClientReactionResults
         }
 
         m_playedReaction = true;
+#if EVOS
+        // custom debug hanging actions
+        m_debugPlayedTime = GameTime.time;
+#endif
         if (HasSequencesToStart())
         {
             foreach (ServerClientUtils.SequenceStartData current in m_seqStartDataList)
             {
+#if EVOS
+                Sequence[] sequences =
+#endif
                 current.CreateSequencesFromData(OnReactionHitActor, OnReactionHitPosition);
+#if EVOS
+                // custom debug hanging actions
+                if (sequences != null)
+                {
+                    m_debugSequences.AddRange(sequences);
+                }
+#endif
             }
         }
         else
@@ -122,4 +136,47 @@ public class ClientReactionResults
     {
         return m_effectResults.GetDebugDescription();
     }
+
+#if EVOS
+    // custom debug hanging actions
+    private float m_debugPlayedTime = -1f;
+    private readonly List<Sequence> m_debugSequences = new List<Sequence>();
+
+    internal string GetUnfinishedReactionDebugStr()
+    {
+        string text = "\n\t\tReaction: " + GetDebugDescription() + ", played: " + m_playedReaction;
+        if (m_playedReaction)
+        {
+            text += " (" + (GameTime.time - m_debugPlayedTime) + " sec ago)";
+        }
+
+        if (m_seqStartDataList != null)
+        {
+            foreach (ServerClientUtils.SequenceStartData seqStartData in m_seqStartDataList)
+            {
+                if (seqStartData == null)
+                {
+                    continue;
+                }
+
+                GameObject prefab = SequenceLookup.Get() != null
+                    ? SequenceLookup.Get().GetPrefabOfSequenceId(seqStartData.GetSequencePrefabId())
+                    : null;
+                text += "\n\t\t\tSeqStartData prefab ID " + seqStartData.GetSequencePrefabId()
+                        + " <" + (prefab != null ? prefab.name : "NULL") + ">: "
+                        + seqStartData.GetTargetActorsString();
+            }
+        }
+
+        foreach (Sequence sequence in m_debugSequences)
+        {
+            text += sequence == null
+                ? "\n\t\t\tSequence: destroyed"
+                : "\n\t\t\tSequence <" + sequence.name + ">, MarkedForRemoval = " + sequence.MarkedForRemoval
+                  + ", active = " + sequence.enabled + ", targets: " + sequence.GetTargetsString();
+        }
+
+        return text + m_effectResults.UnexecutedHitsDebugStr().TrimEnd('\n').Replace("\n\t", "\n\t\t\t");
+    }
+#endif
 }

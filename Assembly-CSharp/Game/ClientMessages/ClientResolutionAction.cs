@@ -558,6 +558,10 @@ public class ClientResolutionAction : IComparable
 		int numExecuted = 0;
 		string unexecuted = "";
 		string executed = "";
+#if EVOS
+		// custom debug hanging actions
+		string unfinishedReactions = "";
+#endif
 		foreach (KeyValuePair<ActorData, ClientActorHitResults> hitResult in actorToHitResults)
 		{
 			if (!hitResult.Value.ExecutedHit)
@@ -570,6 +574,14 @@ public class ClientResolutionAction : IComparable
 				numExecuted++;
 				executed += "\n\t\t" + numExecuted + ". ActorHit on " + hitResult.Key.DebugNameString();
 			}
+#if EVOS
+			// custom debug hanging actions
+			if (hitResult.Value.HasUnexecutedReactionHits())
+			{
+				unfinishedReactions += "\n\tUnfinished reactions on " + hitResult.Key.DebugNameString() + ":"
+					+ hitResult.Value.GetUnfinishedReactionsDebugStr();
+			}
+#endif
 		}
 		foreach (KeyValuePair<Vector3, ClientPositionHitResults> hitResult in positionToHitResults)
 		{
@@ -589,6 +601,10 @@ public class ClientResolutionAction : IComparable
 		{
 			str += "\n\tExecuted hits: " + numExecuted + executed;
 		}
+#if EVOS
+		// custom debug hanging actions
+		str += unfinishedReactions;
+#endif
 		return str + "\n";
 	}
 }

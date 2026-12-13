@@ -88,6 +88,57 @@ namespace Theatrics
 
 		private const float c_minTimeBeforeCameraFocusRelease = 1f;
 
+#if EVOS
+		// custom debug hanging actions
+		// animator layer 0 states seen before WaitingForTargetHits, for "ability anim played: False" errors
+		private const int c_maxDebugStatesRecorded = 20;
+		private static readonly int s_debugTagAttack = Animator.StringToHash("Attack");
+		private static readonly int s_debugTagChargeEnd = Animator.StringToHash("ChargeEnd");
+		private static readonly int s_debugTagIdle = Animator.StringToHash("Idle");
+		private int m_debugLastStateHash;
+		private int m_debugLastNextStateHash;
+		private int m_debugStatesRecorded;
+		private string m_debugStatesSeen = "";
+
+		private static string DebugTagToString(int tagHash)
+		{
+			if (tagHash == s_debugTagAttack) return "Attack";
+			if (tagHash == s_debugTagChargeEnd) return "ChargeEnd";
+			if (tagHash == s_debugTagIdle) return "Idle";
+			return tagHash == 0 ? "none" : tagHash.ToString();
+		}
+
+		private void RecordAnimatorStateForDebug(Animator animator)
+		{
+			if (animator == null
+				|| animator.layerCount < 1
+				|| m_debugStatesRecorded >= c_maxDebugStatesRecorded
+				|| Caster == null
+				|| Caster.GetActorModelData() == null)
+			{
+				return;
+			}
+			AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+			bool inTransition = animator.IsInTransition(0);
+			AnimatorStateInfo next = inTransition ? animator.GetNextAnimatorStateInfo(0) : default(AnimatorStateInfo);
+			int nextHash = inTransition ? next.shortNameHash : 0;
+			if (current.shortNameHash == m_debugLastStateHash && nextHash == m_debugLastNextStateHash)
+			{
+				return;
+			}
+			m_debugLastStateHash = current.shortNameHash;
+			m_debugLastNextStateHash = nextHash;
+			m_debugStatesRecorded++;
+			ActorModelData actorModelData = Caster.GetActorModelData();
+			m_debugStatesSeen += "\n    [" + m_timeSincePlay.ToString("F2") + "s] "
+				+ actorModelData.GetAnimatorHashToString(current.shortNameHash) + " (tag " + DebugTagToString(current.tagHash) + ")";
+			if (inTransition)
+			{
+				m_debugStatesSeen += " -> " + actorModelData.GetAnimatorHashToString(nextHash) + " (tag " + DebugTagToString(next.tagHash) + ")";
+			}
+		}
+#endif
+
 		internal SequenceSource SeqSource { get; private set; }
 		internal SequenceSource ParentAbilitySeqSource { get; private set; }
 
@@ -832,6 +883,15 @@ namespace Theatrics
 					m_timeSincePlay);
 			}
 			bool isPlayingAttackAnim = animator && Caster.GetActorModelData().IsPlayingAttackAnim(out bool endingAttack);
+#if EVOS
+			// custom debug hanging actions
+			if (animator != null
+				&& PlayState >= PlaybackState.PlayRequested
+				&& PlayState < PlaybackState.WaitingForTargetHits)
+			{
+				RecordAnimatorStateForDebug(animator);
+			}
+#endif
 			if (isPlayingAttackAnim)
 			{
 				m_animationPlayed = true;
@@ -989,7 +1049,12 @@ namespace Theatrics
 			{
 				SequenceManager.Get().OnAnimationEvent(animatedActor, eventObject, sourceObject, SeqSource);
 			}
+#if EVOS
+			// custom debug hanging actions
+			m_animEventsSeen.Add(eventObject.name + " @ " + m_timeSincePlay.ToString("F2") + "s");
+#else
 			m_animEventsSeen.Add(eventObject.name);
+#endif
 		}
 
 		internal void OnAnimationEventFromChild(ActorData animatedActor, UnityEngine.Object eventObject, GameObject sourceObject)
@@ -1079,6 +1144,10 @@ namespace Theatrics
 			}
 			string extraInfo = modIdString + "Theatrics Entry: " + ToString() + "\n" +
 				GetAnimEventsSeenString() + GetCurrentStateString(animator, movementPathDone) + "\n";
+#if EVOS
+			// custom debug hanging actions
+			extraInfo += "Animator states seen before hits wait:" + m_debugStatesSeen + "\n";
+#endif
 			ClientResolutionManager.Get().ExecuteUnexecutedActions(SeqSource, extraInfo);
 			ClientResolutionManager.Get().UpdateLastEventTime();
 			m_executedUnexecutedHits = true;

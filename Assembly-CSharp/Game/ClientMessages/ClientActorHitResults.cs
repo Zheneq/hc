@@ -259,6 +259,23 @@ public class ClientActorHitResults
         return false;
     }
 
+#if EVOS
+    // custom debug hanging actions
+    internal string GetUnfinishedReactionsDebugStr()
+    {
+        string text = "";
+        foreach (ClientReactionResults reaction in m_reactions)
+        {
+            if (!reaction.ReactionHitsDone())
+            {
+                text += reaction.GetUnfinishedReactionDebugStr();
+            }
+        }
+
+        return text;
+    }
+#endif
+
     public bool HasReactionHitByCaster(ActorData caster)
     {
         foreach (ClientReactionResults reaction in m_reactions)
