@@ -1979,7 +1979,18 @@ public class ClientGameManager : MonoBehaviour
 		LobbyMatchmakingQueueInfo newQueueInfo = notification.MatchmakingQueueInfo;
 		LobbyMatchmakingQueueInfo oldQueueInfo = gameManager.QueueInfo;
 		gameManager.SetQueueInfo(newQueueInfo);
+#if EVOS
+		// custom: a "left queue" notification can reach a client that wasn't queued
+		if (newQueueInfo == null && oldQueueInfo == null)
+		{
+			Log.Error("Received queue unassignment while not in a queue");
+		}
+		if (newQueueInfo == null
+		    && oldQueueInfo != null
+		    && oldQueueInfo.GameConfig.GameType == GameType.Ranked)
+#else
 		if (newQueueInfo == null && oldQueueInfo.GameConfig.GameType == GameType.Ranked)
+#endif
 		{
 			UICharacterSelectWorldObjects.Get().SetCharacterReady(0, false);
 		}
