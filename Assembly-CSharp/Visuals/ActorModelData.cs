@@ -233,6 +233,10 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
     private static readonly int s_animHashAttack = Animator.StringToHash("Attack");
     private static readonly int s_animHashIdle = Animator.StringToHash("Idle");
     private static readonly int s_animHashKnockdown = Animator.StringToHash("Knockdown");
+#if EVOS
+    // custom - Khita's (Archer) ult state is not tagged as Attack in the animator controller
+    private static readonly int s_animHashArcherUltimate = Animator.StringToHash("Ultimate");
+#endif
 
     private bool m_forceHideRenderers;
 
@@ -825,7 +829,16 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
 
         AnimatorStateInfo stateInfo = modelAnimator.GetCurrentAnimatorStateInfo(0);
         bool isInTransition = modelAnimator.IsInTransition(0);
-        if (stateInfo.tagHash != s_animHashAttack && stateInfo.tagHash != s_animHashChargeEnd)
+        if (stateInfo.tagHash != s_animHashAttack && stateInfo.tagHash != s_animHashChargeEnd
+#if EVOS
+            // custom - otherwise Khita's ult is never detected, theatrics force-execute its hits after 5s
+            // (which means waiting longer when there are no reactions and when there are reactions,
+            // it often cuts them short and logs an error)
+            && !(stateInfo.shortNameHash == s_animHashArcherUltimate
+                 && m_parentActorData != null
+                 && m_parentActorData.m_characterType == CharacterType.Archer)
+#endif
+            )
         {
             return false;
         }
