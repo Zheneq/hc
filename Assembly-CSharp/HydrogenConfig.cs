@@ -316,7 +316,20 @@ public class HydrogenConfig : JsonConfig
                 {
                     ObjectCreationHandling = ObjectCreationHandling.Replace
                 };
+#if EVOS
+                // custom -- a corrupted file is overwritten instead of blocking every save
+                try
+                {
+                    JsonConvert.PopulateObject(text, gameTypesToSave, settings);
+                }
+                catch (Exception exception)
+                {
+                    Log.Warning("Failed to parse {0}, overwriting it: {1}", fullPath, exception.Message);
+                    gameTypesToSave = new Dictionary<GameType, List<string>>();
+                }
+#else
                 JsonConvert.PopulateObject(text, gameTypesToSave, settings);
+#endif
             }
             else
             {
