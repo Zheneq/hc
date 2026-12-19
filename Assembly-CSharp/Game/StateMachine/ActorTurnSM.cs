@@ -6,6 +6,11 @@ using UnityEngine.Networking;
 
 public class ActorTurnSM : NetworkBehaviour
 {
+#if EVOS
+	// custom debug hanging actions
+	internal float m_debugResolvingEnterTime = -1f;
+#endif
+
 	public class ActionRequestForUndo
 	{
 		public UndoableRequestType m_type;

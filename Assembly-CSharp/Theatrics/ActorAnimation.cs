@@ -90,15 +90,23 @@ namespace Theatrics
 
 #if EVOS
 		// custom debug hanging actions
-		// animator layer 0 states seen before WaitingForTargetHits, for "ability anim played: False" errors
-		private const int c_maxDebugStatesRecorded = 20;
+		// animator states (all layers) and StartAttack trigger changes seen before WaitingForTargetHits,
+		// animator parameters and a timeline of relevant client events, for "ability anim played: False" errors
+		private const int c_maxDebugStatesRecorded = 40;
 		private static readonly int s_debugTagAttack = Animator.StringToHash("Attack");
 		private static readonly int s_debugTagChargeEnd = Animator.StringToHash("ChargeEnd");
 		private static readonly int s_debugTagIdle = Animator.StringToHash("Idle");
-		private int m_debugLastStateHash;
-		private int m_debugLastNextStateHash;
+		private int[] m_debugLastLayerStateHashes;
+		private int[] m_debugLastLayerNextStateHashes;
+		private bool m_debugStartAttackPending;
 		private int m_debugStatesRecorded;
 		private string m_debugStatesSeen = "";
+		private float[] m_debugParamsAtRequest;
+		private float[] m_debugParamsAfterRequest;
+		private bool m_debugParamsAfterRequestCaptured;
+		private string m_debugRequestContext = "";
+		internal float m_debugPhaseInitTime = -1f;
+		internal float m_debugEvasionMoveStartTime = -1f;
 
 		private static string DebugTagToString(int tagHash)
 		{
@@ -108,34 +116,159 @@ namespace Theatrics
 			return tagHash == 0 ? "none" : tagHash.ToString();
 		}
 
+		private static string DebugStateName(ActorModelData actorModelData, int stateHash)
+		{
+			string name = actorModelData.GetAnimatorHashToString(stateHash);
+			return name == "UNKNOWN" ? "#" + stateHash : name;
+		}
+
 		private void RecordAnimatorStateForDebug(Animator animator)
 		{
 			if (animator == null
 				|| animator.layerCount < 1
-				|| m_debugStatesRecorded >= c_maxDebugStatesRecorded
 				|| Caster == null
 				|| Caster.GetActorModelData() == null)
 			{
 				return;
 			}
-			AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
-			bool inTransition = animator.IsInTransition(0);
-			AnimatorStateInfo next = inTransition ? animator.GetNextAnimatorStateInfo(0) : default(AnimatorStateInfo);
-			int nextHash = inTransition ? next.shortNameHash : 0;
-			if (current.shortNameHash == m_debugLastStateHash && nextHash == m_debugLastNextStateHash)
+			ActorModelData actorModelData = Caster.GetActorModelData();
+			if (!m_debugParamsAfterRequestCaptured)
+			{
+				m_debugParamsAfterRequestCaptured = true;
+				m_debugParamsAfterRequest = SnapshotAnimatorParamsForDebug(animator, actorModelData);
+			}
+			if (m_debugStatesRecorded >= c_maxDebugStatesRecorded)
 			{
 				return;
 			}
-			m_debugLastStateHash = current.shortNameHash;
-			m_debugLastNextStateHash = nextHash;
-			m_debugStatesRecorded++;
-			ActorModelData actorModelData = Caster.GetActorModelData();
-			m_debugStatesSeen += "\n    [" + m_timeSincePlay.ToString("F2") + "s] "
-				+ actorModelData.GetAnimatorHashToString(current.shortNameHash) + " (tag " + DebugTagToString(current.tagHash) + ")";
-			if (inTransition)
+			string timeStr = "\n    [" + m_timeSincePlay.ToString("F2") + "s] ";
+			bool startAttackPending = animator.GetBool(StartAttackHash);
+			if (startAttackPending != m_debugStartAttackPending)
 			{
-				m_debugStatesSeen += " -> " + actorModelData.GetAnimatorHashToString(nextHash) + " (tag " + DebugTagToString(next.tagHash) + ")";
+				m_debugStartAttackPending = startAttackPending;
+				m_debugStatesRecorded++;
+				m_debugStatesSeen += timeStr + "StartAttack trigger " + (startAttackPending ? "set" : "cleared");
 			}
+			int layerCount = animator.layerCount;
+			if (m_debugLastLayerStateHashes == null || m_debugLastLayerStateHashes.Length != layerCount)
+			{
+				m_debugLastLayerStateHashes = new int[layerCount];
+				m_debugLastLayerNextStateHashes = new int[layerCount];
+			}
+			for (int layer = 0; layer < layerCount && m_debugStatesRecorded < c_maxDebugStatesRecorded; layer++)
+			{
+				AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(layer);
+				bool inTransition = animator.IsInTransition(layer);
+				AnimatorStateInfo next = inTransition ? animator.GetNextAnimatorStateInfo(layer) : default(AnimatorStateInfo);
+				int nextHash = inTransition ? next.shortNameHash : 0;
+				if (current.shortNameHash == m_debugLastLayerStateHashes[layer] && nextHash == m_debugLastLayerNextStateHashes[layer])
+				{
+					continue;
+				}
+				m_debugLastLayerStateHashes[layer] = current.shortNameHash;
+				m_debugLastLayerNextStateHashes[layer] = nextHash;
+				m_debugStatesRecorded++;
+				m_debugStatesSeen += timeStr;
+				if (layer > 0)
+				{
+					m_debugStatesSeen += "layer " + layer + " " + animator.GetLayerName(layer)
+						+ " (weight " + animator.GetLayerWeight(layer).ToString("F2") + "): ";
+				}
+				m_debugStatesSeen += DebugStateName(actorModelData, current.shortNameHash) + " (tag " + DebugTagToString(current.tagHash) + ")";
+				if (inTransition)
+				{
+					m_debugStatesSeen += " -> " + DebugStateName(actorModelData, nextHash) + " (tag " + DebugTagToString(next.tagHash) + ")";
+				}
+			}
+		}
+
+		// trigger parameters are stored as 1 if set, i.e. still waiting to be consumed by a transition
+		private static float[] SnapshotAnimatorParamsForDebug(Animator animator, ActorModelData actorModelData)
+		{
+			AnimatorControllerParameter[] parameters = actorModelData != null
+				? actorModelData.GetAnimatorParametersForDebug()
+				: null;
+			if (animator == null || parameters == null)
+			{
+				return null;
+			}
+			float[] values = new float[parameters.Length];
+			for (int i = 0; i < parameters.Length; i++)
+			{
+				switch (parameters[i].type)
+				{
+					case AnimatorControllerParameterType.Float:
+						values[i] = animator.GetFloat(parameters[i].nameHash);
+						break;
+					case AnimatorControllerParameterType.Int:
+						values[i] = animator.GetInteger(parameters[i].nameHash);
+						break;
+					default:
+						values[i] = animator.GetBool(parameters[i].nameHash) ? 1f : 0f;
+						break;
+				}
+			}
+			return values;
+		}
+
+		private static string AnimatorParamsToDebugString(ActorModelData actorModelData, float[] values)
+		{
+			AnimatorControllerParameter[] parameters = actorModelData != null
+				? actorModelData.GetAnimatorParametersForDebug()
+				: null;
+			if (values == null || parameters == null || parameters.Length != values.Length)
+			{
+				return " not captured";
+			}
+			System.Text.StringBuilder sb = new System.Text.StringBuilder();
+			for (int i = 0; i < parameters.Length; i++)
+			{
+				sb.Append(i == 0 ? " " : ", ").Append(parameters[i].name).Append('=');
+				switch (parameters[i].type)
+				{
+					case AnimatorControllerParameterType.Float:
+						sb.Append(values[i].ToString("0.##"));
+						break;
+					case AnimatorControllerParameterType.Int:
+						sb.Append((int)values[i]);
+						break;
+					case AnimatorControllerParameterType.Trigger:
+						sb.Append(values[i] != 0f ? "SET" : "-");
+						break;
+					default:
+						sb.Append(values[i] != 0f ? "true" : "false");
+						break;
+				}
+			}
+			return sb.ToString();
+		}
+
+		private string DebugTimeSinceRequest(float time)
+		{
+			return time < 0f
+				? "never"
+				: (time - m_playRequestedTime).ToString("+0.00;-0.00") + "s";
+		}
+
+		private string GetDebugAnimatorInfoStr(Animator animator)
+		{
+			ActorModelData actorModelData = Caster != null ? Caster.GetActorModelData() : null;
+			string text = "Animator states seen before hits wait:" + m_debugStatesSeen + "\n";
+			text += "Animator params at request (before Attack/StartAttack set):"
+				+ AnimatorParamsToDebugString(actorModelData, m_debugParamsAtRequest) + "\n";
+			text += "Animator params after first animator update:"
+				+ AnimatorParamsToDebugString(actorModelData, m_debugParamsAfterRequest) + "\n";
+			text += "Animator params now:"
+				+ AnimatorParamsToDebugString(actorModelData, SnapshotAnimatorParamsForDebug(animator, actorModelData)) + "\n";
+			text += "At request: " + m_debugRequestContext + "\n";
+			if (Caster != null)
+			{
+				text += "Timeline (relative to request): phase init " + DebugTimeSinceRequest(m_debugPhaseInitTime)
+					+ ", evasion move start " + DebugTimeSinceRequest(m_debugEvasionMoveStartTime)
+					+ ", caster entered RESOLVING " + DebugTimeSinceRequest(Caster.GetActorTurnSM() != null ? Caster.GetActorTurnSM().m_debugResolvingEnterTime : -1f)
+					+ ", caster last moved " + DebugTimeSinceRequest(Caster.m_debugLastMoveTime) + " (" + Caster.m_debugLastMoveType + ")\n";
+			}
+			return text;
 		}
 #endif
 
@@ -765,6 +898,17 @@ namespace Theatrics
 			}
 			else
 			{
+#if EVOS
+				// custom debug hanging actions
+				m_debugParamsAtRequest = SnapshotAnimatorParamsForDebug(modelAnimator, Caster.GetActorModelData());
+				m_debugStartAttackPending = true;
+				GameFlowData gameFlowData = GameFlowData.Get();
+				m_debugRequestContext = "game state " + (gameFlowData != null ? gameFlowData.gameState + " for " + gameFlowData.GetTimeInState().ToString("F2") + "s" : "NULL")
+					+ ", action phase " + ServerClientUtils.GetCurrentActionPhase()
+					+ ", ability phase " + ServerClientUtils.GetCurrentAbilityPhase()
+					+ ", caster turn state " + (Caster.GetActorTurnSM() != null ? Caster.GetActorTurnSM().CurrentState.ToString() : "NULL")
+					+ ", caster moving " + Caster.GetActorMovement().AmMoving();
+#endif
 				modelAnimator.SetInteger(AttackHash, m_animationIndex);
 				modelAnimator.SetBool(CinematicCamHash, m_doCinematicCam);
 				//modelAnimator.SetInteger("Attack", (int)this.m_animationIndex);
@@ -1146,7 +1290,7 @@ namespace Theatrics
 				GetAnimEventsSeenString() + GetCurrentStateString(animator, movementPathDone) + "\n";
 #if EVOS
 			// custom debug hanging actions
-			extraInfo += "Animator states seen before hits wait:" + m_debugStatesSeen + "\n";
+			extraInfo += GetDebugAnimatorInfoStr(animator);
 #endif
 			ClientResolutionManager.Get().ExecuteUnexecutedActions(SeqSource, extraInfo);
 			ClientResolutionManager.Get().UpdateLastEventTime();

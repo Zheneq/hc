@@ -822,6 +822,10 @@ namespace Theatrics
 				{
 					foreach (ActorAnimation actorAnimation6 in m_actorAnimations)
 					{
+#if EVOS
+						// custom debug hanging actions
+						actorAnimation6.m_debugEvasionMoveStartTime = GameTime.time;
+#endif
 						if (actorAnimation6.GetAbility() != null)
 						{
 							actorAnimation6.GetAbility().OnEvasionMoveStartEvent(actorAnimation6.Caster);

@@ -4767,8 +4767,19 @@ public class ActorData : NetworkBehaviour, IGameEventListener
 	}
 #endif
 
+#if EVOS
+	// custom debug hanging actions
+	internal float m_debugLastMoveTime = -1f;
+	internal MovementType m_debugLastMoveType;
+#endif
+
 	public void MoveToBoardSquareLocal(BoardSquare dest, MovementType movementType, BoardSquarePathInfo path, bool moverWillDisappear)
 	{
+#if EVOS
+		// custom debug hanging actions
+		m_debugLastMoveTime = GameTime.time;
+		m_debugLastMoveType = movementType;
+#endif
 		Log.InfoEx($"MoveToBoardSquareLocal {DisplayName} {CurrentBoardSquare?.GetGridPos()} -> {dest?.GetGridPos()} {movementType} moverWillDisappear={moverWillDisappear}\n{path?.GetDebugPathStringToEnd("")}");  // custom debug
 		m_disappearingAfterCurrentMovement = moverWillDisappear;
 		if (dest == null)

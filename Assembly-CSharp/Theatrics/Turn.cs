@@ -80,6 +80,16 @@ namespace Theatrics
 			{
 				TheatricsManager.Get().SetAnimatorParamOnAllActors("DecisionPhase", false);
 				Phase phase = m_abilityPhases[m_phaseIndex];
+#if EVOS
+				// custom debug hanging actions
+				foreach (ActorAnimation actorAnimation in phase.m_actorAnimations)
+				{
+					if (actorAnimation != null)
+					{
+						actorAnimation.m_debugPhaseInitTime = GameTime.time;
+					}
+				}
+#endif
 
 				// server-only
 #if SERVER

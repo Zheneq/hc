@@ -30,6 +30,10 @@ public class ResolvingState : TurnState
 			HUD_UI.Get().m_mainScreenPanel.m_nameplatePanel.UpdateNameplateUntargeted(component, true);
 		}
 		HighlightUtils.Get().SetCursorType(HighlightUtils.CursorType.NoCursorType);
+#if EVOS
+		// custom debug hanging actions
+		m_SM.m_debugResolvingEnterTime = GameTime.time;
+#endif
 		component.GetActorMovement().OnGameStateChange(false);
 		m_stateTime = 0f;
 		bool hasQueuedMovement = component.HasQueuedMovement();

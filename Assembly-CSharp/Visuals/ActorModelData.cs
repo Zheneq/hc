@@ -805,6 +805,25 @@ public class ActorModelData : MonoBehaviour, IGameEventListener
         return "UNKNOWN";
     }
 
+#if EVOS
+    // custom debug hanging actions
+    private AnimatorControllerParameter[] m_debugAnimatorParameters;
+
+    internal AnimatorControllerParameter[] GetAnimatorParametersForDebug()
+    {
+        if (m_debugAnimatorParameters == null || m_debugAnimatorParameters.Length == 0)
+        {
+            Animator modelAnimator = GetModelAnimator();
+            if (modelAnimator != null)
+            {
+                m_debugAnimatorParameters = modelAnimator.parameters;
+            }
+        }
+
+        return m_debugAnimatorParameters;
+    }
+#endif
+
     internal bool IsPlayingAttackAnim()
     {
         return IsPlayingAttackAnim(out _);
