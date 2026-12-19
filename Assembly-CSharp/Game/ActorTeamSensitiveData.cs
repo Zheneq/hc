@@ -1677,6 +1677,14 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 		
 		bool isForFriendlies = m_typeObservingMe == ObservedBy.Friendlies;
 
+		// Team POV replay recorders are registered as spectators, so this must come before the spectator check
+		Team replayRecorderTeam = ServerGameManager.GetReplayRecorderTeam(details.m_accountId);
+		if (replayRecorderTeam != Team.Invalid)
+		{
+			bool isRecorderAlly = replayRecorderTeam == ActorsTeam || replayRecorderTeam == Team.Spectator;
+			return isRecorderAlly == isForFriendlies;
+		}
+
 		if (details.m_team == Team.Spectator)
 		{
 			return isForFriendlies;
@@ -1694,12 +1702,6 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 
 		Team observingTeam = observingTeams.First();
 
-		Team replayRecorderTeam = ServerGameManager.GetReplayRecorderTeam(details.m_accountId);
-		if (replayRecorderTeam != Team.Invalid)
-		{
-			observingTeam = replayRecorderTeam;
-		}
-		
 		bool isAlly = observingTeam == ActorsTeam || observingTeam == Team.Spectator;
 		return isAlly == isForFriendlies;
 	}
