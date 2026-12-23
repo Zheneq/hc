@@ -53,7 +53,7 @@ public class DebugCommands
             executed = debugCommand.OnSlashCommand(arguments);
             if (executed)
             {
-                ClientGameManager.Get().symbol_001D(command, arguments);
+                ClientGameManager.Get().DEBUG_AdminSlashCommandExecuted(command, arguments);
                 break;
             }
         }
@@ -105,7 +105,7 @@ public class DebugCommands
             && command.GetType() != typeof(DebugCommand_Back)
             && command.GetPath() != "Options")
         {
-            ClientGameManager.Get().symbol_001D(command.GetDebugItemName(), command.GetDebugItemValue());
+            ClientGameManager.Get().DEBUG_AdminSlashCommandExecuted(command.GetDebugItemName(), command.GetDebugItemValue());
         }
     }
 
@@ -116,7 +116,7 @@ public class DebugCommands
             && command.GetType() != typeof(DebugCommand_Back)
             && command.GetPath() != "Options")
         {
-            ClientGameManager.Get().symbol_001D("Decrease " + command.GetDebugItemName(), command.GetDebugItemValue());
+            ClientGameManager.Get().DEBUG_AdminSlashCommandExecuted("Decrease " + command.GetDebugItemName(), command.GetDebugItemValue());
         }
     }
 }

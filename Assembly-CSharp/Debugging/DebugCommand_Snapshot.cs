@@ -12,7 +12,7 @@ public class DebugCommand_Snapshot : DebugCommand
 
   public override bool OnSlashCommand(string arguments)
   {
-    ClientGameManager.Get().symbol_0012();
+    ClientGameManager.Get().DEBUG_TakeSnapshot();
     return true;
   }
 }

@@ -38,6 +38,6 @@ public class DebugCommand_ForceMatchmaking : DebugCommand
     ClientGameManager clientGameManager = ClientGameManager.Get();
     if (!((UnityEngine.Object) clientGameManager != (UnityEngine.Object) null) || clientGameManager.LobbyInterface == null)
       return;
-    clientGameManager.symbol_000E();
+    clientGameManager.DEBUG_ForceMatchmaking();
   }
 }
