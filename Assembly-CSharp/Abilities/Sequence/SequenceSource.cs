@@ -14,7 +14,11 @@ public class SequenceSource
     private static uint s_nextID = 1u;
     private static Dictionary<uint, List<SequenceSource>> s_idsToSrcs = new Dictionary<uint, List<SequenceSource>>();
 
+#if VANILLA
     private uint _rootID;
+#else
+    private bool m_isInIdsToSrcs; // custom
+#endif
     private ActorDelegate m_onHitActor;
     private Vector3Delegate m_onHitPosition;
     private HashSet<Vector3> m_hitPositions = new HashSet<Vector3>();
@@ -22,6 +26,7 @@ public class SequenceSource
     private int m_hitTurn = -1;
     private AbilityPriority m_hitPhase = AbilityPriority.INVALID;
 
+#if VANILLA
     internal uint RootID
     {
         get => _rootID;
@@ -39,6 +44,9 @@ public class SequenceSource
             _rootID = value;
         }
     }
+#else
+    internal uint RootID { get; private set; } // custom - sources are registered on hit, see RegisterHit
+#endif
 
     internal bool RemoveAtEndOfTurn { get; set; }
 
@@ -103,6 +111,7 @@ public class SequenceSource
         return (SequenceSource)MemberwiseClone();
     }
 
+#if VANILLA
     ~SequenceSource()
     {
         if (s_idsToSrcs.TryGetValue(_rootID, out var list))
@@ -110,6 +119,27 @@ public class SequenceSource
             list.Remove(this);
         }
     }
+#else
+    // custom - s_idsToSrcs keeps a source alive, along with its effect and hit results, until the end of the match.
+    // Bots create thousands of sources that never hit anything, so only add those that do: DidSequenceHit needs no others.
+    // Shallow copies share the hit sets, so it doesn't matter which of them gets added.
+    private void RegisterHit()
+    {
+        if (m_isInIdsToSrcs || RootID == 0)
+        {
+            return;
+        }
+
+        if (!s_idsToSrcs.TryGetValue(RootID, out var sources))
+        {
+            sources = new List<SequenceSource>();
+            s_idsToSrcs[RootID] = sources;
+        }
+
+        sources.Add(this);
+        m_isInIdsToSrcs = true;
+    }
+#endif
 
     internal static void ClearStaticData()
     {
@@ -175,6 +205,9 @@ public class SequenceSource
         }
 
         m_hitActors.Add(target);
+#if !VANILLA
+        RegisterHit(); // custom
+#endif
         if (seq != null && (tryHitReactIfAlreadyHit || !alreadyHit))
         {
             TheatricsManager.Get().OnSequenceHit(seq, target, impulseInfo, ragdollActivation);
@@ -211,6 +244,9 @@ public class SequenceSource
         if (!m_hitPositions.Contains(position))
         {
             m_hitPositions.Add(position);
+#if !VANILLA
+            RegisterHit(); // custom
+#endif
             if (m_onHitPosition != null)
             {
                 m_onHitPosition(position);
