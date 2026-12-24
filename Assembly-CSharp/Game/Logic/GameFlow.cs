@@ -399,7 +399,9 @@ public class GameFlow : NetworkBehaviour
     [ClientRpc]
     private void RpcSetMatchTime(float timeSinceMatchStart)
     {
+#if !HEADLESS
         UITimerPanel.Get().SetMatchTime(timeSinceMatchStart);
+#endif
     }
 
     // reactor

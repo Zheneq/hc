@@ -581,7 +581,9 @@ public class GameFlowData : NetworkBehaviour, IGameEventListener
             }
 
             Networkm_currentTurn = turn;
+#if !HEADLESS
             HUD_UI.Get().m_mainScreenPanel.m_notificationPanel.NotifyTurnCountSet();
+#endif
         }
     }
 

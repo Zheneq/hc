@@ -46,6 +46,7 @@ public class PKFxPackDependent : MonoBehaviour
 
     public virtual void BaseInitialize()
     {
+#if !HEADLESS
         if (!PKFxManager.m_PackLoaded)
         {
             PKFxManager.Startup();
@@ -58,6 +59,7 @@ public class PKFxPackDependent : MonoBehaviour
 
             PKFxManager.m_PackLoaded = true;
         }
+#endif
     }
 
     private void Start()

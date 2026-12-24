@@ -878,6 +878,7 @@ public class ActorTargeting : NetworkBehaviour,
                     }
                 }
 
+#if !HEADLESS
                 if (actorData != activeOwnedActorData || GameFlowData.Get().m_ownedActorDatas.Count > 1)
                 {
                     HUD_UI.Get().m_mainScreenPanel.m_nameplatePanel.UpdateTargetingAbilityIndicator(
@@ -887,6 +888,7 @@ public class ActorTargeting : NetworkBehaviour,
                         indicatorIndex);
                     indicatorIndex++;
                 }
+#endif
             }
         }
 
@@ -900,6 +902,7 @@ public class ActorTargeting : NetworkBehaviour,
 
     public void UpdateAbilityCooldowns(int targetingAbilityIndicatorIndex, bool showRequestedAbilities)
     {
+#if !HEADLESS
         AbilityData abilityData = m_actorData.GetAbilityData();
         AbilityData.ActionType actionTargeting = abilityData.GetSelectedActionTypeForTargeting();
         bool isShowingTargeting = false;
@@ -988,6 +991,7 @@ public class ActorTargeting : NetworkBehaviour,
         HUD_UI.Get().m_mainScreenPanel.m_nameplatePanel.TurnOffTargetingAbilityIndicator(
             m_actorData,
             targetingAbilityIndicatorIndex);
+#endif
     }
 
     public void ClearAbilityCooldowns()

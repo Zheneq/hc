@@ -207,10 +207,12 @@ public class PlayerData : NetworkBehaviour
         m_isLocal = true;
         ClientGameManager.Get().PlayerObjectStartedOnClient = true;
         Log.Info("HEALTHBARCHECK: IS STARTED: " + ClientGameManager.Get().DesignSceneStarted); // removed in rogues
+#if !HEADLESS
         if (ClientGameManager.Get().DesignSceneStarted)
         {
             UIScreenManager.Get().TryLoadAndSetupInGameUI();
         }
+#endif
 
         ClientGameManager.Get().CheckAndSendClientPreparedForGameStartNotification();
         string playerHandle = GameFlow.Get() != null
@@ -343,6 +345,7 @@ public class PlayerData : NetworkBehaviour
             case GameState.Deployment:
                 break;
             default:
+#if !HEADLESS
                 UIScreenManager.Get().ClearAllPanels();
                 UIScreenManager.Get().TryLoadAndSetupInGameUI();
                 if (HUD_UI.Get().m_textConsole != null) // NOTE CHANGE null check added in rogues
@@ -354,6 +357,7 @@ public class PlayerData : NetworkBehaviour
                 }
 
                 AppState_InGameDecision.Get().Enter();
+#endif
                 ActorData actorData = GetComponent<ActorData>();
                 if (actorData != null)
                 {
