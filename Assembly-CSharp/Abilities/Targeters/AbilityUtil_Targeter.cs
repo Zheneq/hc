@@ -694,11 +694,9 @@ public class AbilityUtil_Targeter
                 m_actorContextVars[actor].m_inRangeForTargeter = true;
             }
 
-            // added in rogues
-#if SERVER
-            int count = targetingActor.GetActorTurnSM().GetAbilityTargets().Count;
-            m_actorContextVars[actor].m_contextVars.SetValue(ContextKeys.s_TargeterIndex.GetKey(), count);
-#endif
+            // rogues
+            // int count = targetingActor.GetActorTurnSM().GetAbilityTargets().Count;
+            // m_actorContextVars[actor].m_contextVars.SetValue(ContextKeys.s_TargeterIndex.GetKey(), count);
         }
         else if (appendSubjectType)
         {
@@ -754,17 +752,17 @@ public class AbilityUtil_Targeter
         foreach (ActorHitContext hitContext in m_actorContextVars.Values)
         {
             hitContext.m_inRangeForTargeter = false;
-#if SERVER
-            if (GameFlowData.Get() != null && GameFlowData.Get().POVActorData != null) // no check for GameFlowData.Get().POVActorData != null in rogues
-            {
-                int index = GameFlowData.Get().POVActorData.GetActorTurnSM().GetAbilityTargets().Count - 1;
-                hitContext.m_contextVars.SetValue(ContextKeys.s_TargeterIndex.GetKey(), index);
-            }
-#endif
+            // rogues
+            // if (GameFlowData.Get() != null && GameFlowData.Get().POVActorData != null) // no check for GameFlowData.Get().POVActorData != null in rogues
+            // {
+            //     int index = GameFlowData.Get().POVActorData.GetActorTurnSM().GetAbilityTargets().Count - 1;
+            //     hitContext.m_contextVars.SetValue(ContextKeys.s_TargeterIndex.GetKey(), index);
+            // }
+
         }
-#if SERVER
-        SetMovementArrowEnabledFromIndex(0, false);
-#endif
+
+        // rogues
+        // SetMovementArrowEnabledFromIndex(0, false);
     }
 
     protected void AddMovementArrow(
