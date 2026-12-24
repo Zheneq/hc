@@ -7038,7 +7038,9 @@ public class ActorData : NetworkBehaviour, IGameEventListener
             wasSameFlareShown = m_respawnFlareVfxSquare == flareSquare && m_respawnFlareForSameTeam == isSameTeam;
             Destroy(m_respawnPositionFlare);
             m_respawnPositionFlare = null;
+#if !HEADLESS
             UICharacterMovementPanel.Get().RemoveRespawnIndicator(this);
+#endif
             m_respawnFlareVfxSquare = null;
             m_respawnFlareForSameTeam = false;
         }
@@ -7072,7 +7074,9 @@ public class ActorData : NetworkBehaviour, IGameEventListener
             }
 
             m_respawnPositionFlare.transform.position = flareSquare.ToVector3();
+#if !HEADLESS
             UICharacterMovementPanel.Get().AddRespawnIndicator(flareSquare, this);
+#endif
         }
     }
 

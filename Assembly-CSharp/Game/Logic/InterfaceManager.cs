@@ -125,11 +125,13 @@ public class InterfaceManager : NetworkBehaviour
     public void OnTurnTick()
     {
         UISounds.GetUISounds().Play("ui_notification_turn_start");
+#if !HEADLESS
         UILoadingScreenPanel.Get().SetVisible(false);
         if (UIFrontendLoadingScreen.Get().gameObject.activeSelf)
         {
             UIFrontendLoadingScreen.Get().StartDisplayFadeOut();
         }
+#endif
 
 #if EVOS
         // for reconnections
@@ -196,17 +198,19 @@ public class InterfaceManager : NetworkBehaviour
         bool showBackground = false,
         int displayIndex = 0)
     {
+#if !HEADLESS
         HUD_UI.Get().m_mainScreenPanel.m_alertDisplay.DisplayAlert(
             alertText,
             color,
             messageTimeSeconds,
             showBackground,
             displayIndex);
+#endif
     }
 
     internal void CancelAlert(string alertText)
     {
-#if SERVER
+#if SERVER || HEADLESS
 		HUD_UI.Get()?.m_mainScreenPanel?.m_alertDisplay?.CancelAlert(alertText);  // TODO LOW NULL custom checks bc can be null on server
 #else
         HUD_UI.Get().m_mainScreenPanel.m_alertDisplay.CancelAlert(alertText);

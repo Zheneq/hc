@@ -270,11 +270,13 @@ public class ObjectivePoints : NetworkBehaviour
 		{
 			result = m_gameResult
 		});
+#if !HEADLESS
 		UIGameOverScreen.Get().Setup(
 			GameManager.Get().GameConfig.GameType, // GameType.Custom, in rogues
 			m_gameResult,
 			m_points[(int)myTeam],
 			m_points[(int)enemyTeam]);
+#endif
 	}
 
 	public void SetVisible(bool visible)
