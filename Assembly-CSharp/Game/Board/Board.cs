@@ -229,7 +229,11 @@ public class Board : MonoBehaviour, IGameEventListener
 		m_needToUpdateValidSquares = value;
 	}
 
+#if EVOS
+	public void RecalcClampedSelections()
+#else
 	private void RecalcClampedSelections()
+#endif
 	{
 		if (GameFlowData.Get() == null)
 		{

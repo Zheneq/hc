@@ -19,6 +19,14 @@ public class AbilityUtil_Targeter_HealingKnockback : AbilityUtil_Targeter_Shape
 	public override void UpdateTargeting(AbilityTarget currentTarget, ActorData targetingActor)
 	{
 		base.UpdateTargeting(currentTarget, targetingActor);
+#if EVOS
+		// custom
+		if (Board.Get().GetSquare(currentTarget.GridPos) == null)
+		{
+			SetMovementArrowEnabledFromIndex(0, false);
+			return;
+		}
+#endif
 		Vector3 centerOfShape = AreaEffectUtils.GetCenterOfShape(m_shape, currentTarget);
 		int num = 0;
 		EnableAllMovementArrows();

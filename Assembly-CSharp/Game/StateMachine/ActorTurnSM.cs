@@ -1469,6 +1469,17 @@ public class ActorTurnSM : NetworkBehaviour
 		if (Board.Get() != null)
 		{
 			Board.Get().MarkForUpdateValidSquares();
+#if EVOS
+			// custom
+			// The clamped square still belongs to the previous ability or state until the next Board.Update,
+			// and it can be null if the cursor is off the board. Targeters may update before that.
+			if (ability != null
+				&& CurrentState == TurnStateEnum.TARGETING_ACTION
+				&& GameFlowData.Get().activeOwnedActorData == m_actorData)
+			{
+				Board.Get().RecalcClampedSelections();
+			}
+#endif
 		}
 	}
 
