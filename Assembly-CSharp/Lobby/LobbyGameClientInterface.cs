@@ -370,6 +370,9 @@ public class LobbyGameClientInterface : WebSocketInterface
         }
 
         UIRankedModeDraftScreen.Get().HandleResolvingDuplicateFreelancerNotification(notification);
+        
+#if !VANILLA
+        // no-op, builds a list and does nothing with it
         if (!notification.SubPhase.IsPickBanSubPhase() && !notification.SubPhase.IsPickFreelancerSubPhase())
         {
             return;
@@ -409,6 +412,7 @@ public class LobbyGameClientInterface : WebSocketInterface
                 availableCharacters.Remove(friendlySelection);
             }
         }
+#endif
     }
 
     internal void WriteErrorToConsole(LocalizationPayload localizedFailure, string unlocalizedFailure)
