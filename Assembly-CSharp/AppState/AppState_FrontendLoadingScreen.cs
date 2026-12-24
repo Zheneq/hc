@@ -356,6 +356,16 @@ public class AppState_FrontendLoadingScreen : AppState
             yield return null;
         }
 
+#if EVOS
+        // custom: lobby connection was lost while the UI was loading (GroupInfo is null)
+        if (!ClientGameManager.Get().IsReady)
+        {
+            Log.Warning("Lobby connection lost while loading frontend UI, aborting loading");
+            m_isLoadingStarted = false; // start over if the lobby becomes ready again
+            yield break;
+        }
+#endif
+
         AppState_GroupCharacterSelect.ShowScreen();
         yield return 0;
         m_isLoadingComplete = true;
@@ -419,6 +429,16 @@ public class AppState_FrontendLoadingScreen : AppState
         {
             yield return null;
         }
+
+#if EVOS
+        // custom: lobby connection was lost while the UI was loading (GroupInfo is null)
+        if (!ClientGameManager.Get().IsReady)
+        {
+            Log.Warning("Lobby connection lost while loading frontend UI, aborting loading");
+            m_isLoadingStarted = false; // start over if the lobby becomes ready again
+            yield break;
+        }
+#endif
 
         AppState_GroupCharacterSelect.ShowScreen();
         yield return 0;
