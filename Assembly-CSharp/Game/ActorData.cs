@@ -3404,6 +3404,14 @@ public class ActorData : NetworkBehaviour, IGameEventListener
         Vector3 posToHip = GetBonePosition("hip_JNT") - pos;
         if (posToHip.magnitude < 1.5f)
         {
+#if EVOS
+            // custom - middle-clicking a dead body kicks it, suspected in ragdoll physics crashes
+            Rigidbody hipJoint = GetHipJoint();
+            Log.Info(
+                $"Kicking ragdoll of {DebugNameString()} with force {amount}, "
+                + $"hip pos {GetBonePosition("hip_JNT").ToString("F3")} "
+                + $"vel {(hipJoint != null ? hipJoint.velocity.ToString("F3") : "n/a")}");
+#endif
             if (overrideDir != Vector3.zero)
             {
                 ApplyForce(overrideDir.normalized, amount);
