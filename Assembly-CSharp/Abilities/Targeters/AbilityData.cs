@@ -857,10 +857,7 @@ public class AbilityData : NetworkBehaviour
 			else if (m_actionsToCancelForTurnRedo != null
 				&& actorTurnSM.CurrentState == TurnStateEnum.DECIDING)
 			{
-				// reactor
-				if (m_actionsToCancelForTurnRedo != null && actorTurnSM.CurrentState == TurnStateEnum.DECIDING)
-				// rogues
-				//if (RedoTurn(null, ActionType.INVALID_ACTION, m_actionsToCancelForTurnRedo, false, false))
+				if (RedoTurn(null, ActionType.INVALID_ACTION, m_actionsToCancelForTurnRedo, false, false))
 				{
 					ClearActionsToCancelOnTargetingComplete();
 				}
