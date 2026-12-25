@@ -272,6 +272,14 @@ public class ServerCombatManager : MonoBehaviour
 			{
 				bool reducedCoverEffectiveness = src.Ability != null && AbilityUtils.AbilityReduceCoverEffectiveness(src.Ability, target);
 				damageAfterIncomingBuffDebuffWithCover = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageAfterIncomingBuffDebuff, reducedCoverEffectiveness);
+
+				// damage_actual has cover applied, so what it's compared to in DamageStatAdjustments needs it too
+				damageOutgoingNormal = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageOutgoingNormal, reducedCoverEffectiveness);
+				damageOutgoingEmpowered = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageOutgoingEmpowered, reducedCoverEffectiveness);
+				damageOutgoingWeakened = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageOutgoingWeakened, reducedCoverEffectiveness);
+				damageIncomingNormal = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageIncomingNormal, reducedCoverEffectiveness);
+				damageIncomingVulnerable = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageIncomingVulnerable, reducedCoverEffectiveness);
+				damageIncomingArmored = AbilityUtils.ApplyCoverDamageReduction(actorStats, damageIncomingArmored, reducedCoverEffectiveness);
 			}
 			// end custom
 			damageCalcScratch.m_damageAfterIncomingBuffDebuff = damageAfterIncomingBuffDebuff;
