@@ -24,6 +24,8 @@ public abstract class NekoAbstractDiscEffect : Effect
     protected NekoFlipDash m_dashAbility;
     protected NekoEnlargeDisc m_enlargeDiscAbility;
 
+    private readonly HashSet<ActorHitResults> m_enlargedDiscHits = new HashSet<ActorHitResults>();
+
     protected static readonly Vector3 HIT_POS = new Vector3(1, 1, 1);
 
     public NekoAbstractDiscEffect(
@@ -136,6 +138,7 @@ public abstract class NekoAbstractDiscEffect : Effect
                 {
                     actorHitResults.AddBaseDamage(m_enlargeDiscAbility.GetAdditionalDamageAmount());
                     actorHitResults.AddStandardEffectInfo(m_enlargeDiscAbility.GetEffectOnEnemies());
+                    m_enlargedDiscHits.Add(actorHitResults);
                 }
                 baseDamage = m_returnTripSubsequentHitDamage;
             }
@@ -253,7 +256,7 @@ public abstract class NekoAbstractDiscEffect : Effect
 
     public void ProcessEnlargeDiscExtraDamageFreelancerStat(ActorData hitCaster, ActorHitResults results)
     {
-        if (ServerActionBuffer.Get().HasStoredAbilityRequestOfType(Caster, typeof(NekoEnlargeDisc)))
+        if (m_enlargedDiscHits.Contains(results))
         {
             int extraDamage = Mathf.RoundToInt((float)m_enlargeDiscAbility.GetAdditionalDamageAmount() 
                               * results.FinalDamage / results.BaseDamage);
