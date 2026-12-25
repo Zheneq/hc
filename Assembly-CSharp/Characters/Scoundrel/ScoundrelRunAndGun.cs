@@ -35,6 +35,7 @@ public class ScoundrelRunAndGun : Ability  // GenericAbility_Container in rogues
 				-1,
 				false,
 				m_penetrateLineOfSight);
+			return;
 		}
 		ClearTargeters();
 		for (int i = 0; i < GetExpectedNumberOfTargeters(); i++)
