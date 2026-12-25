@@ -215,6 +215,9 @@ public class Ninja_SyncComponent : NetworkBehaviour
 		dashToUnmarkedRange = 0f;
 		if (NetworkClient.active
 		    && m_shurikenOrDashAbility != null
+#if !VANILLA
+		    && !m_owner.IsDead() // custom - validating the dash of a dead actor floods the log every frame
+#endif
 		    && GameFlowData.Get() != null
 		    && GameFlowData.Get().gameState == GameState.BothTeams_Decision)
 		{
