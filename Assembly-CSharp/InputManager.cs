@@ -785,6 +785,7 @@ public class InputManager : MonoBehaviour
             case KeyCode.Period:
                 return ".";
             case KeyCode.None:
+                return string.Empty;
             case KeyCode.Space:
                 return StringUtil.TR("Space", "Keyboard");
             case KeyCode.Quote:
