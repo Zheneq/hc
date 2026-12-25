@@ -161,7 +161,7 @@ public class BazookaGirlStickyBombEffect : Effect
 	public override void OnExecutedEffectResults(EffectResults results)
 	{
 		base.OnExecutedEffectResults(results);
-		foreach (KeyValuePair<ActorData,int> resultsDamageResult in results.DamageResults)
+		foreach (KeyValuePair<ActorData,int> resultsDamageResult in results.DamageResults_Gross) // damage is negative in DamageResults
 		{
 			ActorData target = resultsDamageResult.Key;
 			int damage = resultsDamageResult.Value;
