@@ -364,7 +364,9 @@ public class BazookaGirlExplodingLaser : Ability
 				losOverridePos);
 			foreach (ActorData target in actorsInCone)
 			{
-				if (target != null && target.GetTeam() != caster.GetTeam())
+				if (target != null
+				    && target.GetTeam() != caster.GetTeam()
+				    && (GetLaserDamage() <= 0 || !actorsInLaser.Contains(target)))
 				{
 					ActorHitParameters hitParams = new ActorHitParameters(target, coneStart);
 					ActorHitResults hitResults = new ActorHitResults(
