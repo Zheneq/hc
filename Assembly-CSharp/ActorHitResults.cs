@@ -891,7 +891,9 @@ public class ActorHitResults
 		if (m_baseTechPointsGain != 0 || m_finalTechPointsGain > 0)
 		{
 			ServerCombatManager.Get().ExecuteTechPointGain(m_hitParameters.Caster, m_hitParameters.Target, m_finalTechPointsGain, m_hitParameters.DamageSource);
-			if (m_hitParameters.Caster.GetTeam() == m_hitParameters.Target.GetTeam() && m_hitParameters.Caster.GetActorBehavior() != null)
+			if (m_hitParameters.Caster.GetTeam() == m_hitParameters.Target.GetTeam()
+			    && m_hitParameters.Caster != m_hitParameters.Target // custom
+			    && m_hitParameters.Caster.GetActorBehavior() != null)
 			{
 				int toAdd = ServerEffectManager.Get().GetCastersOfEffectsOnTargetGrantingStatus(m_hitParameters.Target, StatusType.Energized).Contains(m_hitParameters.Caster) ? m_baseTechPointsGain : m_finalTechPointsGain;
 				m_hitParameters.Caster.GetActorBehavior().OnCalculatedExtraEnergyByMe(toAdd);
