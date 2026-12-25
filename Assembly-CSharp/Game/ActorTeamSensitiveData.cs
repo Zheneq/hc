@@ -188,6 +188,7 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 					return;
 				}
 				CameraManager.Get().SetTarget(m_movementCameraBounds);
+				return;
 			}
 			
 			if (GameFlowData.Get().LocalPlayerData == null || m_associatedActor == null)
