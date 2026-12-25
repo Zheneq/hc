@@ -288,7 +288,11 @@ public class Options_UI : UIScene, IGameEventListener
             UIEventTriggerUtils.AddListener(
                 m_windowModeButton.spriteController.gameObject,
                 EventTriggerType.Deselect,
+#if EVOS
+                OnWindowModeDeselect); // custom
+#else
                 OnResolutionDeselect);
+#endif
         }
 
         if (m_gameWindowModeButton != null)
@@ -298,7 +302,11 @@ public class Options_UI : UIScene, IGameEventListener
             UIEventTriggerUtils.AddListener(
                 m_gameWindowModeButton.spriteController.gameObject,
                 EventTriggerType.Deselect,
+#if EVOS
+                OnGameWindowModeDeselect); // custom
+#else
                 OnGameResolutionDeselect);
+#endif
         }
 
         if (m_closeButton != null)
