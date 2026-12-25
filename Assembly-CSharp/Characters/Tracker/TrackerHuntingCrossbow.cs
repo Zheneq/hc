@@ -249,7 +249,8 @@ public class TrackerHuntingCrossbow : Ability
 #if SERVER
 	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		if (caster.GetTeam() != target.GetTeam())
+		if (caster.GetTeam() != target.GetTeam()
+		    && (m_droneTracker == null || m_droneTracker.IsFirstTrackingHitThisTurn())) // custom, every hit in rogues, but it's the number of turns
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.TrackerStats.NumTrackingProjectileHits);
 		}

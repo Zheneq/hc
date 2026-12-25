@@ -80,6 +80,20 @@ public class TrackerDroneTrackerComponent : NetworkBehaviour
 		return m_boardY;
 	}
 
+#if SERVER
+	// custom
+	private int m_lastTrackingHitTurn = -1;
+
+	// custom, shared by abilities as some of them can be used on the same turn
+	internal bool IsFirstTrackingHitThisTurn()
+	{
+		int currentTurn = GameFlowData.Get().CurrentTurn;
+		bool result = m_lastTrackingHitTurn != currentTurn;
+		m_lastTrackingHitTurn = currentTurn;
+		return result;
+	}
+#endif
+
 	internal bool IsTrackingActor(int index)
 	{
 		return m_trackedActorIndex.Contains(index);
