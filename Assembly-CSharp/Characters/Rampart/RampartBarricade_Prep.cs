@@ -249,7 +249,8 @@ public class RampartBarricade_Prep : Ability
 	// added in rogues
 	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		if (caster == target)
+		if (caster == target
+		    && !results.CanBeReactedTo) // custom, it's a block (BarrierResponseOnShot) and not a self hit on cast
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.RampartStats.HitsBlockedByShield);
 		}

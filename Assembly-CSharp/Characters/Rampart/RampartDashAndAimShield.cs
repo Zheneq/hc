@@ -562,5 +562,15 @@ public class RampartDashAndAimShield : Ability
 			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.RampartStats.UltDamageDealtPlusDodged, results.FinalDamage);
 		}
 	}
+
+	// custom
+	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
+	{
+		if (caster == target
+		    && !results.CanBeReactedTo) // it's a block (BarrierResponseOnShot) and not a self hit on cast
+		{
+			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.RampartStats.HitsBlockedByShield);
+		}
+	}
 #endif
 }
