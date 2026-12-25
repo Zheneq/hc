@@ -57,6 +57,16 @@ public class AbilityUtil_Targeter_TeslaPrison : AbilityUtil_Targeter_TrackerDron
 			num = 0;
 		}
 		BoardSquare boardSquareSafe = Board.Get().GetSquare(currentTarget.GridPos);
+#if EVOS
+		// custom
+		if (boardSquareSafe == null)
+		{
+			ClearActorsInRange();
+			ClearHighlightCursors();
+			HideAllSquareIndicators();
+			return;
+		}
+#endif
 		float squareSize = Board.Get().squareSize;
 		if (m_shapeForActorHits > AbilityAreaShape.SingleSquare)
 		{

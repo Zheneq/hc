@@ -1020,6 +1020,9 @@ public class ActorTurnSM : NetworkBehaviour
 			Ability selectedAbility = component.GetAbilityData().GetSelectedAbility();
 			do
 			{
+				// TODO CLIENT BUG target is not validated here (unlike clicks in TargetingActionState.Update).
+				// If it is invalid, the server rejects the cast, but we still lock in without the ability,
+				// and queued actions that it would have replaced are already cancelled (see OnQueueAbilityRequest).
 				if (SelectTarget(null, true))
 				{
 					NextState = TurnStateEnum.VALIDATING_ACTION_REQUEST;
