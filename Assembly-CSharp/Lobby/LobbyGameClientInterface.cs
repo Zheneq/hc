@@ -223,6 +223,7 @@ public class LobbyGameClientInterface : WebSocketInterface
                                     newDirectoryServerUri,
                                     exception.Message.Trim());
                                 Reconnect();
+                                return;
                             }
                             else
                             {
