@@ -1316,9 +1316,10 @@ public class UICharacterScreen : UIScene
 
 	private void SendBotDifficultyUpdateToServer(BotDifficulty? AllyDifficulty, BotDifficulty? EnemyDifficulty)
 	{
-		if (GameManager.Get().TeamInfo == null || GameManager.Get().TeamInfo.TeamBPlayerInfo.IsNullOrEmpty())
+		if ((GameManager.Get().TeamInfo == null || GameManager.Get().TeamInfo.TeamBPlayerInfo.IsNullOrEmpty())
+		    && GameManager.Get().QueueInfo != null)
 		{
-			if (GameManager.Get().QueueInfo != null && EnemyDifficulty != null)
+			if (EnemyDifficulty != null)
 			{
 				ClientGameManager.Get().LobbyInterface.UpdateQueueEnemyBotDifficulty(GameManager.Get().QueueInfo, EnemyDifficulty.Value);
 			}
