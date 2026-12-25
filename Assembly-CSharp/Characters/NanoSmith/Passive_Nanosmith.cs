@@ -90,7 +90,10 @@ public class Passive_Nanosmith : Passive
 	public void ReclacShieldGuessPercentStat()
 	{
 		int newVal = m_shieldsApplied != 0
-			? Mathf.RoundToInt(m_shieldsThatAbsorbedDamage / (float)(m_shieldsApplied + m_shieldsThatAbsorbedDamage) * 100f)
+			// custom
+			? Mathf.RoundToInt(m_shieldsThatAbsorbedDamage / (float)m_shieldsApplied * 100f)
+			// rogues
+			// ? Mathf.RoundToInt(m_shieldsThatAbsorbedDamage / (float)(m_shieldsApplied + m_shieldsThatAbsorbedDamage) * 100f)
 			: 0;
 		Owner.GetFreelancerStats().SetValueOfStat(FreelancerStats.NanoSmithStats.PercentageOfTimesShieldedAllyWasDamaged, newVal);
 	}
