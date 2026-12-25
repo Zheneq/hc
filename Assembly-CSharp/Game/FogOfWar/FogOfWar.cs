@@ -708,7 +708,7 @@ public class FogOfWar : MonoBehaviour
 				}
 			}
 		}
-		if (anySquareShadeChanged || GameEventManager.Get() != null)
+		if (anySquareShadeChanged && GameEventManager.Get() != null)
 		{
 			GameEventManager.Get().FireEvent(GameEventManager.EventType.BoardSquareVisibleShadeChanged, null);
 		}
