@@ -2690,7 +2690,10 @@ public class ServerActionBuffer : NetworkBehaviour
 	private void HandleUpdateResolveAbilities()
 	{
 		ServerResolutionManager manager = ServerResolutionManager.Get();
-		if (!manager.ActionsDoneResolving() || IsWaitingForPlayPhaseEnded())
+		if (!manager.ActionsDoneResolving()
+		    || IsWaitingForPlayPhaseEnded()
+		    || (AbilityPhase == AbilityPriority.Combat_Knockback
+		        && !GetKnockbackManager().KnockbacksDoneResolving()))
 		{
 			return;
 		}
