@@ -537,6 +537,17 @@ public class ValkyrieDashAoE : Ability
 			damageDodged);
 	}
 
+	// custom
+	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
+	{
+		if (results.FinalDamage > 0)
+		{
+			caster.GetFreelancerStats().AddToValueOfStat(
+				FreelancerStats.ValkyrieStats.DamageMitigatedFromWeakenedAndDodgedDashAoe,
+				results.FinalDamage);
+		}
+	}
+
 	//Added in rouges
 	public override void OnCalculatedDamageReducedFromWeakenedGrantedByMyEffect(ActorData effectCaster, ActorData weakenedActor, int damageReduced)
 	{
