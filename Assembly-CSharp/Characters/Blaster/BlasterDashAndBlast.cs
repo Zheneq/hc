@@ -600,9 +600,19 @@ public class BlasterDashAndBlast : Ability
 		return null;
 	}
 
+	// custom
+	private int m_lastGatheredOverchargeDamage;
+
 	// added in rogues
 	public override void GatherAbilityResults(List<AbilityTarget> targets, ActorData caster, ref AbilityResults abilityResults)
 	{
+		// custom
+		if (ServerAbilityUtils.CurrentlyGatheringRealResults())
+		{
+			m_lastGatheredOverchargeDamage = GetCurrentModdedDamage() - GetDamageAmountNormal();
+		}
+		// end custom
+		
 		List<NonActorTargetInfo> nonActorTargetInfo = new List<NonActorTargetInfo>();
 		List<ActorData> hitActors = FindHitActors(targets, caster, nonActorTargetInfo, out float angleNow, out float radiusInSquares);
 		Vector3 loSCheckPos = caster.GetLoSCheckPos(); // TODO supposed to be pos after dash (even if Elle dashes in to somebody), but it's original pos
@@ -727,9 +737,12 @@ public class BlasterDashAndBlast : Ability
 	{
 		if (results.FinalDamage > 0 && (AmOvercharged(caster) || m_syncComp.m_lastOverchargeTurn == GameFlowData.Get().CurrentTurn))
 		{
-			int damageAmountNormal = GetDamageAmountNormal();
-			int addAmount = results.BaseDamage - damageAmountNormal;
-			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, addAmount);
+			// custom
+			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, m_lastGatheredOverchargeDamage);
+			// rogues, includes extra damage that has nothing to do with overcharge (single target/angle bonus)
+			// int damageAmountNormal = GetDamageAmountNormal();
+			// int addAmount = results.BaseDamage - damageAmountNormal;
+			// caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, addAmount);
 		}
 	}
 

@@ -429,9 +429,19 @@ public class BlasterStretchingCone : Ability
 		return new ServerClientUtils.SequenceStartData(GetCurrentCastSequence(caster), caster.GetCurrentBoardSquare(), additionalData.m_abilityResults.HitActorsArray(), caster, additionalData.m_sequenceSource, extraParams.ToArray());
 	}
 
+	// custom
+	private int m_lastGatheredOverchargeDamage;
+
 	// added in rogues
 	public override void GatherAbilityResults(List<AbilityTarget> targets, ActorData caster, ref AbilityResults abilityResults)
 	{
+		// custom
+		if (ServerAbilityUtils.CurrentlyGatheringRealResults())
+		{
+			m_lastGatheredOverchargeDamage = GetCurrentModdedDamage() - GetDamageAmountNormal();
+		}
+		// end custom
+		
 		List<NonActorTargetInfo> nonActorTargetInfo = new List<NonActorTargetInfo>();
 		List<ActorData> list = FindHitActors(targets, caster, nonActorTargetInfo, out var angleNow, out var radiusInSquares);
 		Vector3 loSCheckPos = caster.GetLoSCheckPos();
@@ -505,9 +515,12 @@ public class BlasterStretchingCone : Ability
 	{
 		if (results.FinalDamage > 0 && (AmOvercharged(caster) || m_syncComp.m_lastOverchargeTurn == GameFlowData.Get().CurrentTurn))
 		{
-			int damageAmountNormal = GetDamageAmountNormal();
-			int addAmount = results.BaseDamage - damageAmountNormal;
-			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, addAmount);
+			// custom
+			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, m_lastGatheredOverchargeDamage);
+			// rogues, includes extra damage that has nothing to do with overcharge (single target/angle bonus)
+			// int damageAmountNormal = GetDamageAmountNormal();
+			// int addAmount = results.BaseDamage - damageAmountNormal;
+			// caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.BlasterStats.DamageAddedFromOvercharge, addAmount);
 		}
 	}
 #endif
