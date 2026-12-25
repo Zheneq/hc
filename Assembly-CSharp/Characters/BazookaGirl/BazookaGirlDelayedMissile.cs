@@ -474,7 +474,10 @@ public class BazookaGirlDelayedMissile : Ability
 	public override void OnExecutedActorHit_Effect(ActorData caster, ActorData target, ActorHitResults results)
 	{
 		base.OnExecutedActorHit_Effect(caster, target, results);
-		caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.BazookaGirlStats.BigOneHits);
+		if (caster.GetTeam() != target.GetTeam()) // if there are no hits, the effect hits the caster
+		{
+			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.BazookaGirlStats.BigOneHits);
+		}
 	}
 #endif
 }
