@@ -164,9 +164,11 @@ public class Passive_Valkyrie : Passive
 		}
 	}
 
-	//Added in rouges
-	public override void OnMovementResultsGathered(MovementCollection stabilizedMovements)
+	// custom: OnMovementResultsGathered in rogues, but it's called for normal movement and then again for chases,
+	// and not called at all if nobody moves
+	public override void OnAbilitiesDone()
 	{
+		base.OnAbilitiesDone();
 		if (ServerEffectManager.Get().HasEffectByCaster(Owner, Owner, typeof(ValkyrieGuardEndingEffect)))
 		{
 			Owner.GetFreelancerStats().AddToValueOfStat(
