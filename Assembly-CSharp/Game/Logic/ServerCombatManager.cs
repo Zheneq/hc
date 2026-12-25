@@ -290,8 +290,12 @@ public class ServerCombatManager : MonoBehaviour
 			// damageCalcScratch.m_damageAfterIncomingBuffDebuffWithCover = damageAfterIncomingBuffDebuff;
 			
 			int damage_incomingModified = Mathf.Max(damageIncomingModified, 0);
-			damageBoosted = damage_incomingModified > baseDamage;
-			damageReduced = damage_incomingModified < baseDamage;
+			// custom, so that Ren's Fury (a stat mod with no status) doesn't show the Might icon
+			damageBoosted = damage_incomingModified > modifiedDamageNormal;
+			damageReduced = damage_incomingModified < modifiedDamageNormal;
+			// rogues
+			// damageBoosted = damage_incomingModified > baseDamage;
+			// damageReduced = damage_incomingModified < baseDamage;
 			
 			// custom
 			int damage_actual = Mathf.Max(damageIncomingModifiedWithCover, 0);  // TODO shouldn't it be damageAfterIncomingBuffDebuffWithCover?
