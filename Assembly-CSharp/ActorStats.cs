@@ -974,7 +974,7 @@ public class ActorStats : NetworkBehaviour
 		{
 			StatModFilterDelegate filterDelegate = delegate (StatMod statMod)
 			{
-				return statMod.mod == ModType.Multiplier ? statMod.val >= 1f : statMod.val > 0f;
+				return statMod.mod == ModType.Multiplier ? statMod.val >= 1f : statMod.val >= 0f;
 			};
 			CalculateAdjustments(StatType.Movement_Horizontal, ref baseAdd, ref bonusAdd, ref percentAdd, ref multipliers, filterDelegate);
 		}
