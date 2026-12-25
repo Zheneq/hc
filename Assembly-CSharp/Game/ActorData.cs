@@ -2677,7 +2677,7 @@ public class ActorData : NetworkBehaviour, IGameEventListener
                         ActorTurnSM actorTurnSm = actor.GetActorTurnSM();
                         if (actorBehavior != null && actorTurnSm != null)
                         {
-                            actorBehavior.OnResolutionStart(actorTurnSm.TimeToLockIn.Seconds);
+                            actorBehavior.OnResolutionStart((float)actorTurnSm.TimeToLockIn.TotalSeconds);
                         }
 
                         PassiveData passiveData = actor.GetPassiveData();
