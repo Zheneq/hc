@@ -67,7 +67,8 @@ namespace TMPro.Examples
 				int characterCount = textInfo.characterCount;
 				if (characterCount == 0)
 				{
-					break;
+					yield return new WaitForSeconds(0.25f);
+					continue;
 				}
 				list.Clear();
 				list2.Clear();
@@ -123,11 +124,6 @@ namespace TMPro.Examples
 					_0015.UpdateGeometry(textInfo.meshInfo[j].mesh, j);
 				}
 				yield return new WaitForSeconds(0.1f);
-			}
-			while (true)
-			{
-				yield return new WaitForSeconds(0.25f);
-				/*Error: Unable to find new state assignment for yield return*/;
 			}
 		}
 	}

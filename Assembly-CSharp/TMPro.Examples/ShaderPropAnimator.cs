@@ -27,11 +27,13 @@ namespace TMPro.Examples
 		private IEnumerator Animate()
 		{
 			alpha = Random.Range(0f, 1f);
-			float value = curve.Evaluate(alpha);
-			material.SetFloat(ShaderUtilities.ID_GlowPower, value);
-			alpha += Time.deltaTime * Random.Range(0.2f, 0.3f);
-			yield return new WaitForEndOfFrame();
-			/*Error: Unable to find new state assignment for yield return*/;
+			while (true)
+			{
+				float value = curve.Evaluate(alpha);
+				material.SetFloat(ShaderUtilities.ID_GlowPower, value);
+				alpha += Time.deltaTime * Random.Range(0.2f, 0.3f);
+				yield return new WaitForEndOfFrame();
+			}
 		}
 	}
 }

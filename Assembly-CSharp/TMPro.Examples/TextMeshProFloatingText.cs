@@ -94,7 +94,7 @@ namespace TMPro.Examples
 			Color32 color = _0012.color;
 			float num4 = 255f;
 			float num5 = 3f / num2 * num;
-			if (num3 > 0f)
+			while (num3 > 0f)
 			{
 				num3 -= Time.deltaTime / num * num2;
 				if (num3 <= 3f)
@@ -104,25 +104,19 @@ namespace TMPro.Examples
 				_0012.SetText("{0}", (int)num3);
 				_0012.color = new Color32(color.r, color.g, color.b, (byte)num4);
 				_0013.position += new Vector3(0f, num2 * Time.deltaTime, 0f);
-				if (_0009.Compare(_0018.position, 1000))
+				if (!_0009.Compare(_0018.position, 1000) || !_0019.Compare(_0018.rotation, 1000))
 				{
-					if (_0019.Compare(_0018.rotation, 1000))
-					{
-						goto IL_02bb;
-					}
+					_0009 = _0018.position;
+					_0019 = _0018.rotation;
+					_0013.rotation = _0019;
+					Vector3 vector = _0016.position - _0009;
+					_0016.forward = new Vector3(vector.x, 0f, vector.z);
 				}
-				_0009 = _0018.position;
-				_0019 = _0018.rotation;
-				_0013.rotation = _0019;
-				Vector3 vector = _0016.position - _0009;
-				_0016.forward = new Vector3(vector.x, 0f, vector.z);
-				goto IL_02bb;
+				yield return new WaitForEndOfFrame();
 			}
 			yield return new WaitForSeconds(Random.Range(0.1f, 1f));
-			/*Error: Unable to find new state assignment for yield return*/;
-			IL_02bb:
-			yield return new WaitForEndOfFrame();
-			/*Error: Unable to find new state assignment for yield return*/;
+			_0013.position = position;
+			StartCoroutine(coroutine001A());
 		}
 
 		public IEnumerator Coroutine0004()
@@ -155,11 +149,9 @@ namespace TMPro.Examples
 				}
 				yield return new WaitForEndOfFrame();
 			}
-			while (true)
-			{
-				yield return new WaitForSeconds(Random.Range(0.1f, 1f));
-				/*Error: Unable to find new state assignment for yield return*/;
-			}
+			yield return new WaitForSeconds(Random.Range(0.1f, 1f));
+			_0013.position = position;
+			StartCoroutine(Coroutine0004());
 		}
 	}
 }

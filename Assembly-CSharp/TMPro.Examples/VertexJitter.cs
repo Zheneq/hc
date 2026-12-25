@@ -69,9 +69,9 @@ namespace TMPro.Examples
 				array[i]._001D = Random.Range(10f, 25f);
 				array[i]._0012 = Random.Range(1f, 3f);
 			}
+			TMP_MeshInfo[] array2 = textInfo.CopyMeshInfoVertexData();
 			while (true)
 			{
-				TMP_MeshInfo[] array2 = textInfo.CopyMeshInfoVertexData();
 				if (_0016)
 				{
 					array2 = textInfo.CopyMeshInfoVertexData();
@@ -81,7 +81,7 @@ namespace TMPro.Examples
 				if (characterCount == 0)
 				{
 					yield return new WaitForSeconds(0.25f);
-					/*Error: Unable to find new state assignment for yield return*/;
+					continue;
 				}
 				for (int j = 0; j < characterCount; j++)
 				{
@@ -120,7 +120,6 @@ namespace TMPro.Examples
 				}
 				num++;
 				yield return new WaitForSeconds(0.1f);
-				/*Error: Unable to find new state assignment for yield return*/;
 			}
 		}
 	}

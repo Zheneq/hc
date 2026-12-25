@@ -58,13 +58,12 @@ namespace TMPro.Examples
 				_0013.fontSize = 48;
 				_0013.anchor = TextAnchor.MiddleCenter;
 			}
-			int num = 0;
-			if (num <= 1000000)
+			for (int i = 0; i <= 1000000; i++)
 			{
 				if (_001D == 0)
 				{
-					_0015.SetText("The <#0050FF>count is: </color>{0}", num % 1000);
-					if (num % 1000 == 999)
+					_0015.SetText("The <#0050FF>count is: </color>{0}", i % 1000);
+					if (i % 1000 == 999)
 					{
 						TextMeshPro textMeshPro = _0015;
 						Material fontSharedMaterial;
@@ -85,16 +84,11 @@ namespace TMPro.Examples
 				}
 				else if (_001D == 1)
 				{
-					_0013.text = "The <color=#0050FF>count is: </color>" + num % 1000;
+					_0013.text = "The <color=#0050FF>count is: </color>" + i % 1000;
 				}
 				yield return null;
-				/*Error: Unable to find new state assignment for yield return*/;
 			}
-			while (true)
-			{
-				yield return null;
-				/*Error: Unable to find new state assignment for yield return*/;
-			}
+			yield return null;
 		}
 	}
 }

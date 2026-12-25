@@ -48,7 +48,8 @@ namespace TMPro.Examples
 					{
 						if (animationCurve.keys[1].value == _000E.keys[1].value)
 						{
-							break;
+							yield return null;
+							continue;
 						}
 					}
 				}
@@ -109,11 +110,6 @@ namespace TMPro.Examples
 				}
 				_001D.UpdateVertexData();
 				yield return new WaitForSeconds(0.025f);
-			}
-			while (true)
-			{
-				yield return null;
-				/*Error: Unable to find new state assignment for yield return*/;
 			}
 		}
 	}
