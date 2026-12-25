@@ -2100,16 +2100,19 @@ public class LobbyGameClientInterface : WebSocketInterface
 
     private void DEBUG_HandleResetCompletedChaptersResponse(DEBUG_ResetCompletedChaptersResponse response) // _001D
     {
+        string message;
         if (response.Success)
         {
-            Log.Info("Cleared completed chapters list");
+            message = "Cleared completed chapters list";
+            Log.Info(message);
         }
         else
         {
-            Log.Error("Unable to reset completed chapters list");
+            message = "Unable to reset completed chapters list";
+            Log.Error(message);
         }
 
-        TextConsole.Get().Write(string.Empty);
+        TextConsole.Get().Write(message);
     }
 
     public void RequestToUseGGPack(Action<UseGGPackResponse> onResponseCallback = null)

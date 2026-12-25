@@ -420,7 +420,7 @@ public class ActorStatus : NetworkBehaviour
         {
             Log.Warning(
                 $"<color=cyan>ActorStatus</color>: On Status Changed: <color=yellow>{status}</color>"
-                + $" {(statusGained ? "<color=cyan>Gained" : " < color = magenta > Lost")}</color>");
+                + $" {(statusGained ? "<color=cyan>Gained" : "<color=magenta>Lost")}</color>");
         }
 
         if (!statusGained
