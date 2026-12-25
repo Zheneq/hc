@@ -904,7 +904,14 @@ public class ServerCombatManager : MonoBehaviour
 	// added in rogues
 	private int ApplyTechPointGain(ActorData caster, ActorData target, int baseGain, DamageSource src, TechPointChangeType type)
 	{
-		int num = CalcTechPointGain(target, baseGain, AbilityData.ActionType.INVALID_ACTION, null);
+		// custom, no stat adjustments in rogues
+		ServerGameplayUtils.EnergyStatAdjustments statAdjustments = new ServerGameplayUtils.EnergyStatAdjustments(caster, target);
+		int num = CalcTechPointGain(target, baseGain, AbilityData.ActionType.INVALID_ACTION, statAdjustments);
+		statAdjustments.CalculateAdjustments();
+		statAdjustments.ApplyStatAdjustments();
+		// rogues
+		// int num = CalcTechPointGain(target, baseGain, AbilityData.ActionType.INVALID_ACTION, null);
+		
 		ExecuteTechPointGain(caster, target, num, src);
 		return num;
 	}
