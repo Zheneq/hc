@@ -888,7 +888,10 @@ public class ClaymoreCharge : Ability
 	// added in rogues
 	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.ClaymoreStats.DirectHitsWithCharge);
+		if (caster.GetTeam() != target.GetTeam()) // custom, unconditional in rogues, but mods can heal the caster
+		{
+			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.ClaymoreStats.DirectHitsWithCharge);
+		}
 	}
 #endif
 }
