@@ -341,6 +341,7 @@ public class EffectResults
 		}
 		ActorHitResults.ExecuteUnexecutedActorHits(m_actorToHitResults, asFailsafe, logHeader);
 		PositionHitResults.ExecuteUnexecutedPositionHits(m_positionToHitResults, asFailsafe, logHeader);
+		OnExecutionComplete(); // custom
 	}
 
 	public Dictionary<ActorData, Vector2> GetKnockbackTargets()
@@ -458,10 +459,13 @@ public class EffectResults
 	public void OnExecutionComplete()
 	{
 		Effect.OnExecutedEffectResults(this);
-		if (Effect.CanAbsorb())
-		{
-			ServerEffectManager.Get().UpdateAbsorbPoints(Effect);
-		}
+
+		// rogues
+		// not needed: absorb is updated wherever it changes, and this would report the full shield as gained again
+		//if (Effect.CanAbsorb())
+		//{
+		//	ServerEffectManager.Get().UpdateAbsorbPoints(Effect);
+		//}
 	}
 #endif
 }
