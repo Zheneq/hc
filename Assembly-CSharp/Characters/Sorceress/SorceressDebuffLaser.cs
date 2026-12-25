@@ -271,6 +271,12 @@ public class SorceressDebuffLaser : Ability
 		return actorsInLaser;
 	}
 
+	// custom
+	public override void OnEffectAbsorbedDamage(ActorData effectCaster, int damageAbsorbed)
+	{
+		effectCaster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.DigitalSorceressStats.MitigationFromDebuffLaser, damageAbsorbed);
+	}
+
 	// added in rogues
 	public override void OnCalculatedDamageReducedFromWeakenedGrantedByMyEffect(ActorData effectCaster, ActorData weakenedActor, int damageReduced)
 	{
