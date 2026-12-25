@@ -2138,7 +2138,7 @@ public class ServerActionBuffer : NetworkBehaviour
 		if (techPointCost > 0)
 		{
 			fromCaster.ReservedTechPoints = Math.Max(0, fromCaster.ReservedTechPoints - techPointCost);
-			fromCaster.SetTechPoints(fromCaster.TechPoints + techPointCost);
+			fromCaster.SetTechPoints(fromCaster.TechPoints + techPointCost, isRefund: true);
 		}
 		// end custom
 	}

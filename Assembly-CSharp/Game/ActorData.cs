@@ -2106,7 +2106,12 @@ public class ActorData : NetworkBehaviour, IGameEventListener
         return sightRange;
     }
 
-    internal void SetTechPoints(int value, bool combatText = false, ActorData caster = null, string sourceName = null)
+    internal void SetTechPoints(
+        int value,
+        bool combatText = false,
+        ActorData caster = null,
+        string sourceName = null,
+        bool isRefund = false) // custom isRefund
     {
         //int maxTechPoints = GetMaxTechPoints(); // rogues
         value = Mathf.Clamp(value, 0, GetMaxTechPoints());
@@ -2114,10 +2119,13 @@ public class ActorData : NetworkBehaviour, IGameEventListener
         TechPoints = value;
 
 #if SERVER
-        GameplayMetricHelper.CollectTechPointsRecieved(this, diff);
-        if (diff > 0 && GetActorBehavior() != null)
+        if (!isRefund) // custom, unconditional in rogues
         {
-            GetActorBehavior().OnEnergyGained(diff);
+            GameplayMetricHelper.CollectTechPointsRecieved(this, diff);
+            if (diff > 0 && GetActorBehavior() != null)
+            {
+                GetActorBehavior().OnEnergyGained(diff);
+            }
         }
 #endif
 
