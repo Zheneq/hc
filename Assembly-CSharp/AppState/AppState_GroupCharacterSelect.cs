@@ -39,15 +39,9 @@ public class AppState_GroupCharacterSelect : AppState
 		{
 			if (memberData.AccountID == ClientGameManager.Get().GetPlayerAccountData().AccountId)
 			{
-				if (memberData.IsReady)
-				{
-					return true;
-				}
-				if (ClientGameManager.Get().PlayerInfo == null
-				    || !ClientGameManager.Get().PlayerInfo.IsSpectator)
-				{
-					return false;
-				}
+				return memberData.IsReady
+				       || ClientGameManager.Get().PlayerInfo != null
+				       && ClientGameManager.Get().PlayerInfo.IsSpectator;
 			}
 		}
 		return false;
