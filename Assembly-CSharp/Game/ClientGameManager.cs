@@ -5663,16 +5663,11 @@ public class ClientGameManager : MonoBehaviour
 
     private IEnumerator HttpPostCoroutine(string url, string postString, Action<string, string> callback)
     {
-        bool flag = false;
-        WWW client;
         UTF8Encoding utf8Encoding = new UTF8Encoding();
         byte[] postBytes = utf8Encoding.GetBytes(postString);
-        client = new WWW(url, postBytes);
-
-        try
+        using (WWW client = new WWW(url, postBytes))
         {
             yield return client;
-            flag = true;
             if (!client.error.IsNullOrEmpty())
             {
                 int num2 = client.error.IndexOf(": ");
@@ -5693,16 +5688,6 @@ public class ClientGameManager : MonoBehaviour
             else
             {
                 callback(client.text, null);
-            }
-        }
-        finally
-        {
-            if (flag)
-            {
-            }
-            else if (client != null)
-            {
-                client.Dispose();
             }
         }
     }

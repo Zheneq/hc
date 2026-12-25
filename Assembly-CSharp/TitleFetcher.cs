@@ -60,16 +60,9 @@ public class TitleFetcher
 
     private IEnumerator HttpGetCoroutine(string url, Action<string, string> callback)
     {
-        bool flag = false;
-        WWW client = null;
-
-        try
+        using (WWW client = new WWW(url))
         {
-            client = new WWW(url);
-
             yield return client;
-
-            flag = true;
 
             if (!string.IsNullOrEmpty(client.error))
             {
@@ -78,13 +71,6 @@ public class TitleFetcher
             else
             {
                 callback(client.text, null);
-            }
-        }
-        finally
-        {
-            if (!flag && client != null)
-            {
-                client.Dispose();
             }
         }
     }
