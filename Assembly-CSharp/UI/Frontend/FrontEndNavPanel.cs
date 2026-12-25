@@ -199,9 +199,9 @@ public class FrontEndNavPanel : MonoBehaviour
         UIManager.SetGameObjectActive(m_microphoneConnectedBtn, false);
         UIManager.SetGameObjectActive(m_microphoneOfflineBtn, true);
         DiscordClientInterface discord = DiscordClientInterface.Get();
-        discord.OnJoined += discord.OnJoined;
+        discord.OnJoined += DiscordOnJoined;
         discord.OnError += DiscordOnError;
-        discord.OnDisconnected += discord.OnDisconnected;
+        discord.OnDisconnected += DiscordOnDisconnected;
         CheckMicrophoneEnabled();
 #if EVOS
         if (HydrogenConfig.Get().DisableButtons)
@@ -228,9 +228,9 @@ public class FrontEndNavPanel : MonoBehaviour
         DiscordClientInterface discord = DiscordClientInterface.Get();
         if (discord != null)
         {
-            discord.OnJoined -= discord.OnJoined;
+            discord.OnJoined -= DiscordOnJoined;
             discord.OnError -= DiscordOnError;
-            discord.OnDisconnected -= discord.OnDisconnected;
+            discord.OnDisconnected -= DiscordOnDisconnected;
         }
 
         if (s_instance == this)
