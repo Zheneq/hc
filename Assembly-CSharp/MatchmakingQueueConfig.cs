@@ -174,79 +174,46 @@ public class MatchmakingQueueConfig
 
 	public IEnumerable<byte> GetAllEloRelivantGroupSizes(byte? maxGroupSize)
 	{
-		for (;;)
+		if (!IsMatchmakingGroupSizeDependant)
 		{
-			byte groupSize;
-			if (!this.IsMatchmakingGroupSizeDependant)
+			yield break;
+		}
+		if (GroupRules.IsNullOrEmpty())
+		{
+			if (maxGroupSize == null)
 			{
-				yield break;
+				maxGroupSize = 4;
 			}
-			if (this.GroupRules.IsNullOrEmpty<KeyValuePair<int, GroupSizeSpecification>>())
+			for (byte groupSize = 1; groupSize <= maxGroupSize.Value; groupSize++)
 			{
-				if (maxGroupSize == null)
-				{
-					maxGroupSize = new byte?(4);
-				}
-				groupSize = 1;
-				if (groupSize > maxGroupSize.Value)
-				{
-					yield break;
-				}
 				yield return groupSize;
 			}
-			Dictionary<int, GroupSizeSpecification>.KeyCollection.Enumerator enumerator = this.GroupRules.Keys.GetEnumerator();
-			try
+		}
+		else
+		{
+			foreach (int groupSize in GroupRules.Keys)
 			{
-				while (enumerator.MoveNext())
-				{
-					int groupSize2 = enumerator.Current;
-					yield return (byte)groupSize2;
-				}
+				yield return (byte)groupSize;
 			}
-			finally
-			{
-				// TODO BUG ? can dispose while iterating?
-				((IDisposable)enumerator).Dispose();
-			}
-			yield break;
 		}
 	}
 
 	public IEnumerable<string> GetAllEloKeysForEachRelivantGroupSize(LobbyGameConfig gameConfig, bool isCasual)
 	{
-		bool flag;
-		ELOPlayerKey key;
-		for (;;)
+		ELOPlayerKey key = ELOPlayerKey.FromConfig(gameConfig.GameType, this, isCasual);
+		if (IsMatchmakingGroupSizeDependant)
 		{
-			flag = false;
-			key = ELOPlayerKey.FromConfig(gameConfig.GameType, this, isCasual);
-			if (this.IsMatchmakingGroupSizeDependant)
+			byte maxGroupSize = (byte)gameConfig.MaxGroupSize;
+			foreach (byte groupSize in GetAllEloRelivantGroupSizes(maxGroupSize))
 			{
-				break;
-			}
-			yield return key.KeyText;
-			continue;
-		}
-		byte maxGroupSize = (byte)gameConfig.MaxGroupSize;
-		IEnumerator<byte> enumerator = this.GetAllEloRelivantGroupSizes(new byte?(maxGroupSize)).GetEnumerator();
-		try
-		{
-			while (enumerator.MoveNext())
-			{
-				byte groupSize = enumerator.Current;
 				key.InitializePerCharacter(groupSize);
 				yield return key.KeyText;
-				flag = true;
 			}
 		}
-		finally
+		else
 		{
-			if (!flag && enumerator != null)
-			{
-				enumerator.Dispose();
-			}
+			yield return key.KeyText;
 		}
-		yield break;
 	}
 
 	public int ModifyRankedPointMovement(int unmodifiedPointMovement, int matchesPlayed)

@@ -723,49 +723,14 @@ public static class CompilerExtensions
 
 	public static IEnumerable<T> Descendants<T>(this IEnumerable<T> source, Func<T, IEnumerable<T>> DescendBy)
 	{
-		bool flag = false;
-		IEnumerator<T> enumerator = source.GetEnumerator();
-		
-		try
+		foreach (T value in source)
 		{
-			while (enumerator.MoveNext())
+			yield return value;
+			foreach (T child in DescendBy(value).Descendants(DescendBy))
 			{
-				T value = enumerator.Current;
-				yield return value;
-				flag = true;
-				IEnumerator<T> enumerator2 = DescendBy(value).Descendants(DescendBy).GetEnumerator();
-				try
-				{
-					while (enumerator2.MoveNext())
-					{
-						T child = enumerator2.Current;
-						yield return child;
-						flag = true;
-					}
-				}
-				finally
-				{
-					if (flag)
-					{
-					}
-					else if (enumerator2 != null)
-					{
-						enumerator2.Dispose();
-					}
-				}
+				yield return child;
 			}
 		}
-		finally
-		{
-			if (flag)
-			{
-			}
-			else if (enumerator != null)
-			{
-				enumerator.Dispose();
-			}
-		}
-		yield break;
 	}
 
 	public static T[] ToArray<T>(this LinkedList<T> item)
