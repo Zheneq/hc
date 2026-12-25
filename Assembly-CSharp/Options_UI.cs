@@ -1247,7 +1247,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnWindowModeDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_windowModeDropdown.transform as RectTransform,
                 pointerEventData.position,
@@ -1324,7 +1333,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnResolutionDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_ResolutionScrollView.transform as RectTransform,
                 pointerEventData.position,
@@ -1349,7 +1367,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnGameWindowModeDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_gameWindowModeDropdown.transform as RectTransform,
                 pointerEventData.position,
@@ -1437,7 +1464,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnGameResolutionDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_gameResolutionScrollView.transform as RectTransform,
                 pointerEventData.position,
@@ -1462,7 +1498,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnRegionDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_regionDropdown.transform as RectTransform,
                 pointerEventData.position,
@@ -1510,7 +1555,16 @@ public class Options_UI : UIScene, IGameEventListener
 
     public void OnLanguageDeselect(BaseEventData data)
     {
+#if EVOS
+        // custom: data is not a PointerEventData when deselected from code or on EventSystem shutdown
+        PointerEventData pointerEventData = data as PointerEventData;
+        if (pointerEventData == null)
+        {
+            return;
+        }
+#else
         PointerEventData pointerEventData = (PointerEventData)data;
+#endif
         if (!RectTransformUtility.RectangleContainsScreenPoint(
                 m_LanguageScrollView.transform as RectTransform,
                 pointerEventData.position,
