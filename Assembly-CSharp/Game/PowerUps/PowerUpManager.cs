@@ -74,7 +74,14 @@ public class PowerUpManager : MonoBehaviour
 	{
 		if (m_guidToPowerupDictionary.ContainsKey(guid))
 		{
-			Log.Error($"Trying to add powerup guid more than once {guid}, {pup.name}"); // log message expanded in rogues
+#if VANILLA
+			// reactor
+			Log.Error("Trying to add powerup guid more than once");
+#else
+			// rogues
+			Log.Error($"Trying to add powerup guid more than once {guid}, {pup.name}");
+#endif
+			return;
 		}
 		m_guidToPowerupDictionary.Add(guid, pup);
 	}
