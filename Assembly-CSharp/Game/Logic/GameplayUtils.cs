@@ -63,8 +63,11 @@ public static class GameplayUtils
 
 	public static void SetActiveIfNeeded(this GameObject obj, bool desiredActive)
 	{
-		if (obj != null // NOTE CHANGE null check added in rogues
-		    && obj.activeSelf != desiredActive)
+		if (
+#if !VANILLA
+		    obj != null && // NOTE CHANGE null check added in rogues
+#endif
+		    obj.activeSelf != desiredActive)
 		{
 			obj.SetActive(desiredActive);
 		}

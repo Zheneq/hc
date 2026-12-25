@@ -21,6 +21,19 @@ public class BlasterLurkerMineSatellite : TempSatellite
 		{
 			return;
 		}
+#if VANILLA
+		for (int i = 0; i < m_renderers.Length; i++)
+		{
+			if (m_renderers[i] != null)
+			{
+				Material[] materials = m_renderers[i].materials;
+				for (int j = 0; j < materials.Length; j++)
+				{
+					Destroy(materials[i]);  // bugged in both reactor and rogues (wrong index)
+				}
+			}
+		}
+#else
 		foreach (Renderer renderer in m_renderers)
 		{
 			if (renderer != null)
@@ -31,6 +44,7 @@ public class BlasterLurkerMineSatellite : TempSatellite
 				}
 			}
 		}
+#endif
 	}
 
 	public override void TriggerAttack(GameObject attackTarget)

@@ -1419,8 +1419,10 @@ public class ActorData : NetworkBehaviour, IGameEventListener
             ClientLastKnownPosSquare = movementSquare;
             // reactor
             m_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
+#if !VANILLA
             Log.Info(
                 $"lastVisibleTurnToClient ActorData_OnActorMoved {m_lastVisibleTurnToClient} {this}"); // custom debug
+#endif
             // rogues
             //Networkm_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
         }
@@ -1875,8 +1877,10 @@ public class ActorData : NetworkBehaviour, IGameEventListener
             ClientLastKnownPosSquare = GetTravelBoardSquare();
             // reactor
             m_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
+#if !VANILLA
             Log.Info(
                 $"lastVisibleTurnToClient TriggerVisibilityForHit {m_lastVisibleTurnToClient} {this}"); // custom debug
+#endif
             // rogues
             //Networkm_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
         }
@@ -1905,8 +1909,10 @@ public class ActorData : NetworkBehaviour, IGameEventListener
                     ClientLastKnownPosSquare = GetCurrentBoardSquare();
                     // reactor
                     m_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
+#if !VANILLA
                     Log.Info(
                         $"lastVisibleTurnToClient UpdateClientLastKnownPosSquare {m_lastVisibleTurnToClient} {this}"); // custom debug
+#endif
                     // rogues
                     //Networkm_lastVisibleTurnToClient = GameFlowData.Get().CurrentTurn;
                 }
@@ -2391,8 +2397,12 @@ public class ActorData : NetworkBehaviour, IGameEventListener
                 Log.Category.ActorData,
                 string.Format(
                     "ActorData already initialized to a different prefab.  Currently [{0}], setting to [{1}]",
+#if VANILLA
+                    m_actorSkinPrefabLink.ToString())); // throws: the second argument is missing in reactor
+#else
                     m_actorSkinPrefabLink.ToString(),
                     heroPrefabLink.ToString())); // log message fixed in rogues
+#endif
         }
 
         m_actorSkinPrefabLink = heroPrefabLink;
@@ -3445,7 +3455,10 @@ public class ActorData : NetworkBehaviour, IGameEventListener
     {
         if (Camera.main == null
             || m_nameplateJoint == null
-            || m_nameplateJoint.m_jointObject == null) // last condition missing in reactor
+#if !VANILLA
+            || m_nameplateJoint.m_jointObject == null // missing in reactor
+#endif
+            )
         {
             return default(Vector3);
         }
@@ -6238,12 +6251,16 @@ public class ActorData : NetworkBehaviour, IGameEventListener
         }
 
         m_actorTurnSM.OnSelect(); // removed in rogues
+#if !VANILLA
         if (GetFogOfWar() != null) // added checks in rogues
+#endif
         {
             GetFogOfWar().MarkForRecalculateVisibility();
         }
 
+#if !VANILLA
         if (CameraManager.Get() != null) // added checks in rogues
+#endif
         {
             CameraManager.Get().OnActiveOwnedActorChange(this);
         }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if !VANILLA
+using System;
 
 public class DebugCommand_Options : DebugCommand
 {
@@ -104,3 +105,4 @@ public class DebugCommand_Options : DebugCommand
         return false;
     }
 }
+#endif

@@ -1708,8 +1708,10 @@ public class AbilityData : NetworkBehaviour
 			m_cooldowns[abilityEntry.ability.m_abilityName] = -1;
 		}
 
+#if !VANILLA
 		m_cooldowns.TryGetValue(abilityEntry.ability.m_abilityName, out int newCd);  // custom debug logs
 		Log.InfoEx($"Trigger cooldown {m_actor} {action} = {newCd}");  // custom debug logs
+#endif
 		SynchronizeCooldownsToSlots();
 	}
 
@@ -2696,15 +2698,19 @@ public class AbilityData : NetworkBehaviour
 	public bool ValidateActionRequest(ActionType actionType, List<AbilityTarget> targets, bool checkIfRequestable = true)  // no checkIfRequestable in reactor
 	{
 		bool result = true;
+#if !VANILLA
 		bool isNotBot = m_actor.GetPlayerDetails()?.IsHumanControlled ?? false; // custom
+#endif
 		Ability abilityOfActionType = GetAbilityOfActionType(actionType);
 		if (checkIfRequestable && !ValidateActionIsRequestable(actionType))
 		{
 			result = false;
+#if !VANILLA
 			if (isNotBot) // custom debug
 			{
 				Log.InfoEx($"VALIDATION Action {actionType} is not requestable by {m_actor}");
 			}
+#endif
 		}
 		else
 		{
@@ -2713,6 +2719,7 @@ public class AbilityData : NetworkBehaviour
 				AbilityTarget target = targets[i];
 				if (!ValidateAbilityOnTarget(abilityOfActionType, target, i, targets, -1f, -1f))
 				{
+#if !VANILLA
 					if (isNotBot) // custom debug
 					{
 						Log.InfoEx($"VALIDATION Ability {abilityOfActionType.GetNameString()} by {m_actor} has invalid target {i}");
@@ -2721,6 +2728,7 @@ public class AbilityData : NetworkBehaviour
 							Log.InfoEx($"VALIDATION target {j}: {targets[j].GetDebugString()}");
 						}
 					}
+#endif
 
 					return false;
 				}

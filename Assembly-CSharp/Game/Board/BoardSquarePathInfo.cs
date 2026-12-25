@@ -107,8 +107,13 @@ public class BoardSquarePathInfo : IComparable
 		flag &= other.moveCost == moveCost;
 		flag &= other.heuristicCost == heuristicCost;
 		flag &= other.m_unskippable == m_unskippable;
+#if VANILLA
+		flag &= (other.m_moverClashesHere = m_moverClashesHere); // bugged in reactor: = instead of ==
+		flag &= (other.m_moverBumpedFromClash = m_moverBumpedFromClash); // bugged in reactor: = instead of ==
+#else
 		flag &= other.m_moverClashesHere == m_moverClashesHere; // bugfix: was = instead of ==
 		flag &= other.m_moverBumpedFromClash == m_moverBumpedFromClash; // bugfix: was = instead of ==
+#endif
 		flag &= other.m_reverse == m_reverse;
 		flag &= other.chargeEndType == chargeEndType;
 		flag &= other.chargeCycleType == chargeCycleType;

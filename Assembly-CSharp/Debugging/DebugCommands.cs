@@ -20,7 +20,9 @@ public class DebugCommands
         m_debugCommands.Add(new DebugCommand_Snapshot());
         m_debugCommands.Add(new DebugCommand_Gibberish());
         m_debugCommands.Add(new DebugCommand_SetExtraLowGraphicsQuality());
+#if !VANILLA
         m_debugCommands.Add(new DebugCommand_Options());
+#endif
     }
 
     public static DebugCommands Get()
@@ -103,7 +105,10 @@ public class DebugCommands
         command.OnIncreaseClick();
         if (command.GetType() != typeof(DebugCommand_Category)
             && command.GetType() != typeof(DebugCommand_Back)
-            && command.GetPath() != "Options")
+#if !VANILLA
+            && command.GetPath() != "Options"
+#endif
+            )
         {
             ClientGameManager.Get().DEBUG_AdminSlashCommandExecuted(command.GetDebugItemName(), command.GetDebugItemValue());
         }
@@ -114,7 +119,10 @@ public class DebugCommands
         command.OnDecreaseClick();
         if (command.GetType() != typeof(DebugCommand_Category)
             && command.GetType() != typeof(DebugCommand_Back)
-            && command.GetPath() != "Options")
+#if !VANILLA
+            && command.GetPath() != "Options"
+#endif
+            )
         {
             ClientGameManager.Get().DEBUG_AdminSlashCommandExecuted("Decrease " + command.GetDebugItemName(), command.GetDebugItemValue());
         }

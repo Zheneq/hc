@@ -1655,7 +1655,10 @@ public class ActorMovement : MonoBehaviour, IGameEventListener
         ClientResolutionManager.Get().OnActorMoved_ClientResolutionManager(m_actor, m_gameplayPath);
         if (m_actor != null
             && m_actor.GetActorModelData() != null
-            && m_aestheticPath != null) // NOTE CHANGE m_aestheticPath check added in rogues
+#if !VANILLA
+            && m_aestheticPath != null // NOTE CHANGE m_aestheticPath check added in rogues
+#endif
+            )
         {
             m_actor.GetActorModelData().OnMovementAnimatorUpdate(m_aestheticPath.connectionType);
         }

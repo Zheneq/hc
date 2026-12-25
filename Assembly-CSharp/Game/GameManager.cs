@@ -543,8 +543,11 @@ public class GameManager : MonoBehaviour
 		return gameType != GameType.Tutorial
 		       && gameType != GameType.Practice
 		       && gameType != GameType.Custom
+#if !VANILLA
 		       // NOTE CHANGE added in rogues
-		       && gameType != GameType.None;
+		       && gameType != GameType.None
+#endif
+		       ;
 	}
 
 	// always true in rogues

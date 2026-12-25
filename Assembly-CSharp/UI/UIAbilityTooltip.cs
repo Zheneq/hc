@@ -235,7 +235,15 @@ public class UIAbilityTooltip : UITooltipBase
         if (m_phaseIcon != null)
         {
             m_phaseIcon.sprite = uiElementInfo?.m_icon;
+#if VANILLA
+            if (!m_phaseIcon.gameObject.activeSelf)
+            {
+                UIManager.SetGameObjectActive(m_phaseIcon, true);
+            }
+#else
+            // custom
             UIManager.SetGameObjectActive(m_phaseIcon, m_phaseIcon.sprite != null);
+#endif
         }
 
         foreach (PhaseUIElementInfo element in m_perPhaseUIElements)

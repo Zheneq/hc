@@ -141,7 +141,9 @@ public class ObjectivePoints : NetworkBehaviour
 		{
 			m_clientNumDeathInTurn.Add(0);
 		}
+#if !VANILLA
 		if (m_points != null && m_points.Count >= 2) // NOTE CHANGE null & range check added in rogues
+#endif
 		{
 			m_displayedPoints[0] = m_points[0];
 			m_displayedPoints[1] = m_points[1];
@@ -206,7 +208,11 @@ public class ObjectivePoints : NetworkBehaviour
 		}
 #endif
 
-		if (GameFlowData.Get().IsInDecisionState() && m_points != null && m_points.Count > 0) // NOTE CHANGE null & range check added in rogues
+		if (GameFlowData.Get().IsInDecisionState()
+#if !VANILLA
+			&& m_points != null && m_points.Count > 0 // NOTE CHANGE null & range check added in rogues
+#endif
+			)
 		{
 			if (m_displayedPoints[0] != m_points[0])
 			{
@@ -228,7 +234,9 @@ public class ObjectivePoints : NetworkBehaviour
 			//m_attemptedToSpawnUI = true;
 			RectTransform rectTransform = Instantiate(m_gameModePanelPrefab);
 			m_objectivePointsPanel = rectTransform.GetComponent<UIObjectivePointsPanel>();
+#if !VANILLA
 			if (m_objectivePointsPanel != null)  // NOTE CHANGE null check added in rogues
+#endif
 			{
 				m_objectivePointsPanel.transform.SetParent(HUD_UI.Get().m_mainScreenPanel.m_gameSpecificRectDisplay.transform);
 				m_objectivePointsPanel.transform.localPosition = new Vector3(
@@ -294,7 +302,9 @@ public class ObjectivePoints : NetworkBehaviour
 
 	public void OnTurnTick()
 	{
+#if !VANILLA
 		if (m_points != null && m_points.Count >= 2)  // NOTE CHANGE null & range check added in rogues
+#endif
 		{
 			m_displayedPoints[0] = m_points[0];
 			m_displayedPoints[1] = m_points[1];

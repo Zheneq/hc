@@ -348,7 +348,9 @@ public class PlayerData : NetworkBehaviour
 #if !HEADLESS
                 UIScreenManager.Get().ClearAllPanels();
                 UIScreenManager.Get().TryLoadAndSetupInGameUI();
+#if !VANILLA
                 if (HUD_UI.Get().m_textConsole != null) // NOTE CHANGE null check added in rogues
+#endif
                 {
                     // reactor
                     UIManager.SetGameObjectActive(HUD_UI.Get().m_textConsole, true);

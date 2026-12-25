@@ -84,11 +84,15 @@ public class GroundEffectField
 
 	public void ReportAbilityTooltipNumbers(ref List<AbilityTooltipNumber> numbers, AbilityTooltipSubject enemySubject, AbilityTooltipSubject allySubject)
 	{
+#if !VANILLA
 		if (effectOnEnemies != null)  // NOTE CHANGE null check added in rogues
+#endif
 		{
 			effectOnEnemies.ReportAbilityTooltipNumbers(ref numbers, enemySubject);
 		}
+#if !VANILLA
 		if (effectOnAllies != null)  // NOTE CHANGE null check added in rogues
+#endif
 		{
 			effectOnAllies.ReportAbilityTooltipNumbers(ref numbers, allySubject);
 		}

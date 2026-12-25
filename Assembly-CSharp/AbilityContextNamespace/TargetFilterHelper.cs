@@ -76,7 +76,11 @@ namespace AbilityContextNamespace
 
                 int contextKey = condition.GetContextKey();
 
+#if VANILLA
+                ContextVars contextVars = actorHitContext.m_contextVars;
+#else
                 ContextVars contextVars = actorHitContext?.m_contextVars; // NOTE CHANGE null check added in rogues
+#endif
                 
                 // reactor
                 if (condition.m_nonActorSpecificContext)
@@ -92,10 +96,12 @@ namespace AbilityContextNamespace
                 float actualValue = 0f;
                 bool isValuePresent = false;
                 
+#if !VANILLA
                 if (contextVars == null) // NOTE CHANGE null check added in rogues
                 {
                     continue;
                 }
+#endif
                 
                 // rogues
                 // if (condition.GetContextKey() == ContextKeys.s_TargeterIndex.GetKey())

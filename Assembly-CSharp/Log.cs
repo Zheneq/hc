@@ -269,13 +269,12 @@ public static class Log
 	}
 
 	/// <summary>
-	/// Extended logs, included if compile constant is defined
+	/// Extended logs. Calls (with their arguments) are compiled only if LOG is defined
 	/// </summary>
 	/// <param name="msg"></param>
+	[System.Diagnostics.Conditional("LOG")]
 	public static void InfoEx(string msg)
 	{
-#if LOG
 		Log.Info(msg);
-#endif
 	}
 }
