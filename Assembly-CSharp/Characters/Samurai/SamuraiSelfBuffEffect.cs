@@ -127,6 +127,34 @@ public class SamuraiSelfBuffEffect : StandardActorEffect
 		}
 	}
 
+	// custom
+	public override void OnExecutedActorHitCastByTarget(ActorData hitTarget, ActorHitResults results)
+	{
+		base.OnExecutedActorHitCastByTarget(hitTarget, results);
+
+		DamageSource src = results.m_hitParameters.DamageSource;
+		if (results.FinalDamage <= 0
+		    || src.IsAbility() && AbilityData.IsCard(Caster.GetAbilityData().GetActionTypeOfAbility(src.Ability)))
+		{
+			return;
+		}
+
+		// stat mods are not a part of base damage
+		float damageFromStatMods = 0;
+		if (m_buffsApplied && !src.IgnoreDamageBuffsAndDebuffs())
+		{
+			damageFromStatMods = m_buffFromFirstIncomingHit.modValue
+			                     + m_buffPerIncomingHit.modValue * (m_syncComp.m_selfBuffIncomingHitsThisTurn - 1);
+		}
+		float extraDamage = damageFromStatMods + m_syncComp.GetExtraDamageFromQueuedSelfBuff();
+		if (extraDamage > 0)
+		{
+			Caster.GetFreelancerStats().AddToValueOfStat(
+				FreelancerStats.SamuraiStats.EffectiveShielding_RensFury,
+				Mathf.RoundToInt(extraDamage * results.FinalDamage / (results.BaseDamage + damageFromStatMods)));
+		}
+	}
+
 	public override bool ShouldForceReactToHit(ActorHitResults incomingHit)
 	{
 		return m_buffFromIndirectDamage;
