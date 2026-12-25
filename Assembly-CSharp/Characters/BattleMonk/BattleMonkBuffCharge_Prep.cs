@@ -125,6 +125,8 @@ public class BattleMonkBuffCharge_Prep : Ability
 		{
 			TargeterUtils.RemoveActorsInvisibleToClient(ref actors);
 		}
+		// TODO LOW server-only visibility check is called on client (logs warnings and is unreliable if caster is not the client's actor).
+		// Use RemoveActorsInvisibleToClient on client, see VectorUtils
 		TargeterUtils.RemoveActorsInvisibleToActor(ref actors, caster);
 		return actors.Count > 0;
 	}

@@ -88,6 +88,8 @@ public class AbilityUtil_Targeter_ValkyrieGuard : AbilityUtil_Targeter_Barrier
 			}
 			Vector3 vector2 = -1f * m_barrierOutwardFacing;
 			List<ActorData> actors = AreaEffectUtils.GetActorsInCone(vector, VectorUtils.HorizontalAngle_Deg(vector2), m_coneWidthAngle, m_coneRadiusInSquares, 0f, m_coneIgnoreLos, targetingActor, TargeterUtils.GetRelevantTeams(targetingActor, m_affectsAllies, m_affectsEnemies), null);
+			// TODO LOW server-only visibility check is called on client (logs warnings and is unreliable if targetingActor is not the client's actor).
+			// Use RemoveActorsInvisibleToClient on client, see VectorUtils
 			TargeterUtils.RemoveActorsInvisibleToActor(ref actors, targetingActor);
 			actors.Remove(targetingActor);
 			for (int i = 0; i < actors.Count; i++)
