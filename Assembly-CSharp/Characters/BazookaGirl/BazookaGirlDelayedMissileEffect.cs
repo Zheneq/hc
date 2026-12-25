@@ -202,14 +202,18 @@ public class BazookaGirlDelayedMissileEffect : Effect
         {
             return;
         }
-        m_targetsOnHitTurnStart = AreaEffectUtils.GetActorsInShape(
-            m_shape,
-            m_targetSquare.ToVector3(),
-            m_targetSquare,
-            true,
-            Caster,
-            Caster.GetOtherTeams(),
-            null);
+        // not m_shape, which is only the center square
+        m_targetsOnHitTurnStart = m_shapeToHitInfo
+            .SelectMany(shapeToHitInfo => AreaEffectUtils.GetActorsInShape(
+                shapeToHitInfo.m_shape,
+                m_targetSquare.ToVector3(),
+                m_targetSquare,
+                true,
+                Caster,
+                Caster.GetOtherTeams(),
+                null))
+            .Distinct()
+            .ToList();
     }
 
     public override void OnExecutedEffectResults(EffectResults effectResults)
