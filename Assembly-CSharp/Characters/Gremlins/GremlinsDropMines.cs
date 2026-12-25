@@ -249,7 +249,10 @@ public class GremlinsDropMines : Ability
 	// added in rogues
 	public override void OnExecutedActorHit_General(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		if (results.BaseDamage > 0 && results.IsFromMovement())
+		// custom
+		if (results.BaseDamage > 0 && results.m_hitParameters.Effect is GremlinsLandMineEffect)
+		// rogues
+		// if (results.BaseDamage > 0 && results.IsFromMovement())
 		{
 			if (results.ForMovementStage == MovementStage.Knockback)
 			{
@@ -262,7 +265,7 @@ public class GremlinsDropMines : Ability
 					caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.GremlinsStats.MinesTriggeredByKnockbacksFromMe);
 				}
 			}
-			else if (results.ForMovementStage == MovementStage.Normal || results.ForMovementStage == MovementStage.Evasion)
+			// else if (results.ForMovementStage == MovementStage.Normal || results.ForMovementStage == MovementStage.Evasion) // rogues, doesn't fit the wording
 			{
 				caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.GremlinsStats.MinesTriggeredByMovers);
 			}
