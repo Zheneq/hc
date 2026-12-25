@@ -568,7 +568,8 @@ public class SoldierDashAndOverwatch : Ability
 	}
 
 	// added in rogues
-	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
+	// custom: OnExecutedActorHit_Ability in rogues, but it's the effect that deals damage
+	public override void OnExecutedActorHit_General(ActorData caster, ActorData target, ActorHitResults results)
 	{
 		if (results.FinalDamage > 0)
 		{
