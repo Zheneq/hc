@@ -654,10 +654,9 @@ namespace I2.Loc
 					}
 				}
 			}
-			if (!www.isDone)
+			while (!www.isDone)
 			{
 				yield return null;
-				/*Error: Unable to find new state assignment for yield return*/;
 			}
 			while (true)
 			{

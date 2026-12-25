@@ -18,7 +18,15 @@ namespace I2.Loc
 		private static IEnumerator WaitForTranslation(WWW www, Action<string> OnTranslationReady, string OriginalText)
 		{
 			yield return www;
-			/*Error: Unable to find new state assignment for yield return*/;
+			if (!string.IsNullOrEmpty(www.error))
+			{
+				Debug.LogError(www.error);
+				OnTranslationReady(string.Empty);
+			}
+			else
+			{
+				OnTranslationReady(ParseTranslationResult(www.text, OriginalText));
+			}
 		}
 
 		public static string ForceTranslate(string text, string LanguageCodeFrom, string LanguageCodeTo)
