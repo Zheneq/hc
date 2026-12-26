@@ -476,6 +476,12 @@ public class ServerGameManager : MonoBehaviour
 	public void SendGameSummaryNotification()
 	{
 		// custom
+		if (m_sentGameSummary)
+		{
+			Log.Info("Game summary has already been sent");
+			return;
+		}
+
 		foreach (ReplayRecorder replayRecorder in m_replayRecorders.Values)
 		{
 			replayRecorder?.StopRecording();
