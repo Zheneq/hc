@@ -1075,7 +1075,7 @@ public static class ServerGameplayUtils
 			{
 				foreach (ActorData actorData4 in m_actorsGivingArmoredToTarget)
 				{
-					if (actorData4 != m_caster)
+					if (actorData4 != m_caster) // TODO LOW maybe target instead of caster? Unused anyway.
 					{
 						ActorBehavior actorBehavior4 = actorData4.GetActorBehavior();
 						if (actorBehavior4 != null)
