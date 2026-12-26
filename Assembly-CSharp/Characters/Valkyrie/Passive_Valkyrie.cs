@@ -164,11 +164,21 @@ public class Passive_Valkyrie : Passive
 		}
 	}
 
+	// TODO OnMovementResultsGathered seems to have been called exactly once per turn in the original
+	// Rogues has no chase phase, but some leftover code only makes sense if both were in the same MovementCollection:
+	// - Last known positions: SetServerLastKnownPositionsForMovement takes one collection and has separate _normal
+	// and _chase outputs. Its loop also handles actors whose WasChase differs from the pass being processed.
+	// - Path sorting: Barrier.SortablePathEntry.CompareTo and MovementUtils.IsBetterMovementPathForGameplayThan put
+	// non-chasers ahead of chasers. Evades and knockbacks are never chases, so this only matters for a mixed normal
+	// movement collection.
+	
 	// custom: OnMovementResultsGathered in rogues, but it's called for normal movement and then again for chases,
 	// and not called at all if nobody moves
 	public override void OnAbilitiesDone()
+	// rogues
+	// 	public override void OnMovementResultsGathered(MovementCollection stabilizedMovements)
 	{
-		base.OnAbilitiesDone();
+		base.OnAbilitiesDone(); // custom, no base call in rogues
 		if (ServerEffectManager.Get().HasEffectByCaster(Owner, Owner, typeof(ValkyrieGuardEndingEffect)))
 		{
 			Owner.GetFreelancerStats().AddToValueOfStat(
