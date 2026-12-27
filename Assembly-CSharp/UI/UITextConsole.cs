@@ -2128,54 +2128,47 @@ public class UITextConsole : MonoBehaviour
                                                   && GameManager.Get().GameInfo.GameStatus != GameStatus.Stopped;
             bool flag2 = false;
             string[] array = text.Split(' ');
-            if (m_globalCommand.IsSlashCommand(array[0]))
+            if (m_globalCommand.IsSlashCommand(array[0])
+                && Options_UI.Get() != null
+                && !Options_UI.Get().GetShowGlobalChat())
             {
-                if (Options_UI.Get() != null && !Options_UI.Get().GetShowGlobalChat())
+                AddTextEntry(
+                    StringUtil.TR("GlobalChatDisabled", "Chat"),
+                    HUD_UIResources.Get().m_GlobalChatColor,
+                    true);
+                flag2 = true;
+            }
+            else if (m_allCommand.IsSlashCommand(array[0])
+                     && Options_UI.Get() != null
+                     && !Options_UI.Get().GetShowAllChat())
+            {
+                if (AppState.IsInGame()
+                    || GameManager.Get().GameInfo == null
+                    || !GameManager.Get().GameInfo.IsCustomGame
+                    || GameManager.Get().GameInfo.GameStatus == GameStatus.Stopped)
                 {
                     AddTextEntry(
-                        StringUtil.TR("GlobalChatDisabled", "Chat"),
-                        HUD_UIResources.Get().m_GlobalChatColor,
+                        StringUtil.TR("AllChatDisabled", "Chat"),
+                        HUD_UIResources.Get().m_GameChatColor,
                         true);
                     flag2 = true;
                 }
             }
-            else if (m_allCommand.IsSlashCommand(array[0]) && Options_UI.Get() != null)
+            else if (m_teamCommand.IsSlashCommand(array[0]) && !flag)
             {
-                if (!Options_UI.Get().GetShowAllChat())
-                {
-                    if (AppState.IsInGame()
-                        || GameManager.Get().GameInfo == null
-                        || !GameManager.Get().GameInfo.IsCustomGame
-                        || GameManager.Get().GameInfo.GameStatus == GameStatus.Stopped)
-                    {
-                        AddTextEntry(
-                            StringUtil.TR("AllChatDisabled", "Chat"),
-                            HUD_UIResources.Get().m_GameChatColor,
-                            true);
-                        flag2 = true;
-                    }
-                }
+                AddTextEntry(StringUtil.TR("NotInAGame", "Invite"), HUD_UIResources.Get().m_TeamChatColor, true);
+                flag2 = true;
             }
-            else if (m_teamCommand.IsSlashCommand(array[0]))
+            else if (m_groupCommand.IsSlashCommand(array[0])
+                     && ClientGameManager.Get() != null
+                     && ClientGameManager.Get().GroupInfo != null
+                     && !ClientGameManager.Get().GroupInfo.InAGroup)
             {
-                if (!flag)
-                {
-                    AddTextEntry(StringUtil.TR("NotInAGame", "Invite"), HUD_UIResources.Get().m_TeamChatColor, true);
-                    flag2 = true;
-                }
-            }
-            else if (m_groupCommand.IsSlashCommand(array[0]))
-            {
-                if (ClientGameManager.Get() != null
-                    && ClientGameManager.Get().GroupInfo != null
-                    && !ClientGameManager.Get().GroupInfo.InAGroup)
-                {
-                    AddTextEntry(
-                        StringUtil.TR("NotInAGroup", "Invite"),
-                        HUD_UIResources.Get().m_GroupChatColor,
-                        true);
-                    flag2 = true;
-                }
+                AddTextEntry(
+                    StringUtil.TR("NotInAGroup", "Invite"),
+                    HUD_UIResources.Get().m_GroupChatColor,
+                    true);
+                flag2 = true;
             }
 
             if (!flag2)
