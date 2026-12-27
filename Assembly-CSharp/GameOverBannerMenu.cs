@@ -166,16 +166,15 @@ public class GameOverBannerMenu : UITooltipBase
                     && UIFrontEnd.Get().m_frontEndChatConsole != null)
                 {
                     UIFrontEnd.Get().m_frontEndChatConsole.SelectInput("/whisper " + m_playerHandle + " ");
-                    break;
                 }
-
-                if (UIManager.Get().CurrentState == UIManager.ClientState.InGame
-                    && HUD_UI.Get() != null
-                    && HUD_UI.Get().m_textConsole != null)
+                else if (UIManager.Get().CurrentState == UIManager.ClientState.InGame
+                         && HUD_UI.Get() != null
+                         && HUD_UI.Get().m_textConsole != null)
                 {
                     HUD_UI.Get().m_textConsole.SelectInput("/whisper " + m_playerHandle + " ");
                 }
 
+                SetVisible(false);
                 break;
             case GameOverButtonAction.InviteToParty:
                 if (m_botMasqueradingAsHuman)
@@ -192,6 +191,7 @@ public class GameOverBannerMenu : UITooltipBase
                     SlashCommands.Get().RunSlashCommand("/invite", m_playerHandle);
                 }
 
+                SetVisible(false);
                 break;
             case GameOverButtonAction.AddFriend:
                 if (m_botMasqueradingAsHuman)
@@ -213,6 +213,7 @@ public class GameOverBannerMenu : UITooltipBase
                         HandleFriendUpdateResponse);
                 }
 
+                SetVisible(false);
                 break;
             case GameOverButtonAction.BlockPlayer:
                 string title = StringUtil.TR("BlockPlayer", "FriendList");
@@ -241,6 +242,7 @@ public class GameOverBannerMenu : UITooltipBase
                             SlashCommands.Get().RunSlashCommand("/block", blockReportHandle);
                         }
                     });
+                SetVisible(false);
                 break;
             case GameOverButtonAction.ReportPlayer:
                 UILandingPageFullScreenMenus.Get().SetReportContainerVisible(
@@ -248,10 +250,9 @@ public class GameOverBannerMenu : UITooltipBase
                     m_playerHandle,
                     m_playerAccountID,
                     m_botMasqueradingAsHuman);
+                SetVisible(false);
                 break;
         }
-
-        SetVisible(false);
     }
 
     private void OnDisable()
