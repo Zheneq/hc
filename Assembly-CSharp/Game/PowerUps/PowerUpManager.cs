@@ -138,6 +138,7 @@ public class PowerUpManager : MonoBehaviour
 
 	public PowerUp GetPowerUpInPos(GridPos gridPos)
 	{
+		PowerUp result = null;
 		foreach (PowerUp.IPowerUpListener listener in powerUpListeners)
 		{
 			if (listener != null)
@@ -150,13 +151,14 @@ public class PowerUpManager : MonoBehaviour
 						GridPos pupGridPos = pup.boardSquare.GetGridPos();
 						if (pupGridPos.x == gridPos.x && pupGridPos.y == gridPos.y)
 						{
-							return pup;
+							result = pup;
+							break;
 						}
 					}
 				}
 			}
 		}
-		return null;
+		return result;
 	}
 
 	public List<PowerUp> GetServerPowerUpsOnSquare(BoardSquare square)
