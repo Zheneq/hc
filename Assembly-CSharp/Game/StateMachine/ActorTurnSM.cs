@@ -529,7 +529,10 @@ public class ActorTurnSM : NetworkBehaviour
 			}
 #endif
 		}
-		Board.Get()?.MarkForUpdateValidSquares();
+		if (Board.Get() != null)
+		{
+			Board.Get().MarkForUpdateValidSquares();
+		}
 		return result;
 	}
 
@@ -970,7 +973,8 @@ public class ActorTurnSM : NetworkBehaviour
 	// removed in rogues
 	public void GetActionText(out string textStr, out Color textColor)
 	{
-		Ability ability = GetComponent<AbilityData>()?.GetSelectedAbility();
+		AbilityData abilityData = GetComponent<AbilityData>();
+		Ability ability = abilityData != null ? abilityData.GetSelectedAbility() : null;
 		if (CurrentState == TurnStateEnum.CONFIRMED)
 		{
 			if (ability != null)
@@ -1490,7 +1494,7 @@ public class ActorTurnSM : NetworkBehaviour
 	{
 		BoardSquare playerClampedSquare = Board.Get().PlayerClampedSquare;
 		ActorData actorData = GetComponent<ActorData>();
-		BoardSquare boardSquare = actorData?.MoveFromBoardSquare;
+		BoardSquare boardSquare = actorData != null ? actorData.MoveFromBoardSquare : null;
 
 		// reactor
 		bool isWaypoint = Options_UI.Get().GetShiftClickForMovementWaypoints() == InputManager.Get().IsKeyBindingHeld(KeyPreference.MovementWaypointModifier);
@@ -1580,7 +1584,11 @@ public class ActorTurnSM : NetworkBehaviour
 				Log.Info(string.Concat("Setting State to ", NextState, " at ", GameTime.time));
 				if (NetworkClient.active && actor == GameFlowData.Get().activeOwnedActorData)
 				{
-					actor.GetComponent<LineData>()?.OnClientRequestedMovementChange();
+					LineData lineData = actor.GetComponent<LineData>();
+					if (lineData != null)
+					{
+						lineData.OnClientRequestedMovementChange();
+					}
 				}
 			}
 		}
@@ -1883,7 +1891,9 @@ public class ActorTurnSM : NetworkBehaviour
 	public static bool IsClientDecidingMovement()
 	{
 		// reactor
-		ActorData clientActor = GameFlowData.Get()?.activeOwnedActorData;
+		ActorData clientActor = GameFlowData.Get() != null
+			? GameFlowData.Get().activeOwnedActorData
+			: null;
 		// rogues
 		//ActorData clientActor = GameFlowData.ClientActor;
 		if (clientActor != null)

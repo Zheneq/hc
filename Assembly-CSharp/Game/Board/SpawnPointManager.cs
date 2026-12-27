@@ -429,7 +429,9 @@ public class SpawnPointManager : MonoBehaviour
 		{
 			foreach (SpawnPointCoord spawnPointCoord in m_spawnPointsTeamA)
 			{
-				BoardSquare square = Board.Get()?.GetSquareFromIndex(spawnPointCoord.x, spawnPointCoord.y);
+				BoardSquare square = Board.Get() != null
+					? Board.Get().GetSquareFromIndex(spawnPointCoord.x, spawnPointCoord.y)
+					: null;
 				if (square != null)
 				{
 					Gizmos.DrawWireSphere(square.ToVector3(), 0.7f);
@@ -441,7 +443,9 @@ public class SpawnPointManager : MonoBehaviour
 		{
 			foreach (SpawnPointCoord spawnPointCoord in m_spawnPointsTeamB)
 			{
-				BoardSquare square = Board.Get()?.GetSquareFromIndex(spawnPointCoord.x, spawnPointCoord.y);
+				BoardSquare square = Board.Get() != null
+					? Board.Get().GetSquareFromIndex(spawnPointCoord.x, spawnPointCoord.y)
+					: null;
 				if (square != null)
 				{
 					Gizmos.DrawWireSphere(square.ToVector3(), 0.7f);

@@ -1009,7 +1009,9 @@ public class BarrierManager : NetworkBehaviour
 			Debug.LogWarning("[Client] function 'System.Void BarrierManager::ClientUpdateVisionOnSync(Team)' called on server");
 			return;
 		}
-		ActorData actorData = GameFlowData.Get()?.activeOwnedActorData;
+		ActorData actorData = GameFlowData.Get() != null
+			? GameFlowData.Get().activeOwnedActorData
+			: null;
 		if (actorData != null && actorData.GetTeam() == team)
 		{
 			actorData.GetFogOfWar().MarkForRecalculateVisibility();

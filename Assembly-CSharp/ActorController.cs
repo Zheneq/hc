@@ -539,7 +539,9 @@ public class ActorController : NetworkBehaviour
 
 	internal void ShowOvercon(int overconId, bool allyOnly)
 	{
-		ActorData activeOwnedActorData = GameFlowData.Get()?.activeOwnedActorData;
+		ActorData activeOwnedActorData = GameFlowData.Get() != null
+			? GameFlowData.Get().activeOwnedActorData
+			: null;
 		if (m_actor != null
 			&& activeOwnedActorData != null
 			&& m_actor.IsActorVisibleToClient()

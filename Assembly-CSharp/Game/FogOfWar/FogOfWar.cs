@@ -458,7 +458,7 @@ public class FogOfWar : MonoBehaviour
 				}
 			}
 			Team team = m_owner ? m_owner.GetTeam() : m_ownerPlayer.GetTeamViewing();
-			ActorStatus actorStatus = m_owner?.GetActorStatus() ?? null;
+			ActorStatus actorStatus = m_owner != null ? m_owner.GetActorStatus() : null;
 			List<ActorData> teammates;
 			List<ActorData> opponents;
 			if (team != Team.Invalid)
@@ -511,7 +511,8 @@ public class FogOfWar : MonoBehaviour
 				if (opponent != null)
 				{
 					BoardSquare travelBoardSquare = opponent.GetTravelBoardSquare();
-					bool isRevealed = opponent.GetActorStatus()?.HasStatus(StatusType.Revealed) ?? false;
+					bool isRevealed = opponent.GetActorStatus() != null
+						&& opponent.GetActorStatus().HasStatus(StatusType.Revealed);
 					bool isRevealedByFlagOnClient = !NetworkServer.active && CaptureTheFlag.IsActorRevealedByFlag_Client(opponent);
 					if (travelBoardSquare && (isRevealed || isRevealedByFlagOnClient))
 					{

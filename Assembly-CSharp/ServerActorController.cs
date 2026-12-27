@@ -120,7 +120,10 @@ public class ServerActorController : MonoBehaviour
 		    && ServerActionBuffer.Get() != null
 		    && board != null)
 		{
-			ActorData target = board.GetSquareFromIndex(x, y)?.occupant?.GetComponent<ActorData>();
+			BoardSquare targetSquare = board.GetSquareFromIndex(x, y);
+			ActorData target = targetSquare != null && targetSquare.occupant != null
+				? targetSquare.occupant.GetComponent<ActorData>()
+				: null;
 			if (actorTurnSm.AmDecidingMovement()
 			    && GameFlowData.Get().IsInDecisionState()
 			    && target != null

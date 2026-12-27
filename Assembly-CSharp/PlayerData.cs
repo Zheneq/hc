@@ -287,7 +287,9 @@ public class PlayerData : NetworkBehaviour
 
         if (reconnecting)
         {
-            IsometricCamera isometricCamera = CameraManager.Get()?.GetIsometricCamera();
+            IsometricCamera isometricCamera = CameraManager.Get() != null
+                ? CameraManager.Get().GetIsometricCamera()
+                : null;
             if (isometricCamera != null)
             {
                 isometricCamera.OnReconnect();

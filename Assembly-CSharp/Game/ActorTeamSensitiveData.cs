@@ -172,7 +172,9 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 			
 			if (!ClientGameManager.Get().IsSpectator)
 			{
-				ActorData actorData = GameFlowData.Get()?.activeOwnedActorData;
+				ActorData actorData = GameFlowData.Get() != null
+					? GameFlowData.Get().activeOwnedActorData
+					: null;
 				if (m_associatedActor == null
 				    || actorData == null
 				    || m_associatedActor.GetTeam() != actorData.GetTeam())
@@ -248,7 +250,9 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 			return;
 		}
 		m_actorIndex = actorIndex;
-		m_associatedActor = GameFlowData.Get()?.FindActorByActorIndex(m_actorIndex);
+		m_associatedActor = GameFlowData.Get() != null
+			? GameFlowData.Get().FindActorByActorIndex(m_actorIndex)
+			: null;
 		if (!NetworkServer.active)
 		{
 			if (m_associatedActor != null)
@@ -308,7 +312,9 @@ public class ActorTeamSensitiveData : NetworkBehaviour, IGameEventListener
 			&& Actor == null
 			&& m_actorIndex != ActorData.s_invalidActorIndex)
 		{
-			m_associatedActor = GameFlowData.Get()?.FindActorByActorIndex(m_actorIndex);
+			m_associatedActor = GameFlowData.Get() != null
+				? GameFlowData.Get().FindActorByActorIndex(m_actorIndex)
+				: null;
 			if (Actor != null)
 			{
 				if (m_typeObservingMe == ObservedBy.Friendlies)

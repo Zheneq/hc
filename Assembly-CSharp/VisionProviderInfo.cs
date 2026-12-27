@@ -88,7 +88,10 @@ public struct VisionProviderInfo
 		}
 		else
 		{
-			PersistentSatellite persistentSatellite = actorData.GetComponent<SatelliteController>()?.GetSatellite(m_satelliteIndex);
+			SatelliteController satelliteController = actorData.GetComponent<SatelliteController>();
+			PersistentSatellite persistentSatellite = satelliteController != null
+				? satelliteController.GetSatellite(m_satelliteIndex)
+				: null;
 			if (persistentSatellite != null && persistentSatellite.IsVisible())
 			{
 				result = Board.Get().GetSquareFromVec3(persistentSatellite.transform.position);

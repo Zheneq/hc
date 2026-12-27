@@ -246,7 +246,9 @@ public class UIFrontendLoadingScreen : UIScene
 
 	public void Update()
 	{
-		bool gameConfigPresent = GameManager.Get()?.GameInfo?.GameConfig != null;
+		bool gameConfigPresent = GameManager.Get() != null
+			&& GameManager.Get().GameInfo != null
+			&& GameManager.Get().GameInfo.GameConfig != null;
 		if (gameConfigPresent)
 		{
 			SetupMapLoadingTitleInfo(GameManager.Get().GameInfo.GameConfig.GameType, GameManager.Get().GameInfo.GameConfig.Map);
@@ -259,7 +261,10 @@ public class UIFrontendLoadingScreen : UIScene
 		{
 			StartDisplayLoading();
 		}
-		if (!m_isPlayerAccountDataAvailable && IsVisible() && (ClientGameManager.Get()?.IsPlayerAccountDataAvailable() ?? false))
+		if (!m_isPlayerAccountDataAvailable
+			&& IsVisible()
+			&& ClientGameManager.Get() != null
+			&& ClientGameManager.Get().IsPlayerAccountDataAvailable())
 		{
 			m_isPlayerAccountDataAvailable = true;
 			PickBackgroundImage();

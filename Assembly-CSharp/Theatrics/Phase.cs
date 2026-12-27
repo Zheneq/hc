@@ -487,8 +487,10 @@ namespace Theatrics
 				bool flag7 = true;
 				foreach (ActorAnimation actorAnimation3 in m_actorAnimations)
 				{
-					ActorModelData actorModelData = actorAnimation3?.Caster?.GetActorModelData(); 
-					Animator animator = actorModelData?.GetModelAnimator();
+					ActorModelData actorModelData = actorAnimation3 != null && actorAnimation3.Caster != null
+						? actorAnimation3.Caster.GetActorModelData()
+						: null;
+					Animator animator = actorModelData != null ? actorModelData.GetModelAnimator() : null;
 					bool isCasterAlreadyInRagdoll = actorAnimation3.Caster != null
 						&& actorAnimation3.GetAnimationIndex() <= 0
 						&& actorAnimation3.Caster.IsInRagdoll(); // false in rogues

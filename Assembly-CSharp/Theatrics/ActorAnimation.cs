@@ -422,7 +422,7 @@ namespace Theatrics
 			sbyte _actionType = (sbyte)m_abilityActionType;
 			float _targetPosX = m_targetPos.x;
 			float _targetPosZ = m_targetPos.z;
-			sbyte _actorIndex = (sbyte)(Caster?.ActorIndex ?? ActorData.s_invalidActorIndex);
+			sbyte _actorIndex = (sbyte)(Caster != null ? Caster.ActorIndex : ActorData.s_invalidActorIndex);
 			bool _cinematicCamera = m_doCinematicCam;
 			sbyte _tauntNumber = (sbyte)m_cinematicRequested;
 			bool value8 = m_ignoreForCameraFraming;
@@ -510,7 +510,9 @@ namespace Theatrics
 			m_playOrderGroupIndex = _groupIndex;
 			m_bounds = new Bounds(center, size);
 			m_abilityActionType = (AbilityData.ActionType)_actionType;
-			m_ability = Caster?.GetAbilityData().GetAbilityOfActionType(m_abilityActionType);
+			m_ability = Caster != null
+				? Caster.GetAbilityData().GetAbilityOfActionType(m_abilityActionType)
+				: null;
 
 			// server-only?
 #if SERVER

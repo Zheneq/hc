@@ -136,7 +136,9 @@ public class ClientResolutionAction : IComparable
 	// removed in rogues
 	public ActorData GetCaster()
 	{
-		return m_abilityResults?.GetCaster() ?? m_effectResults?.GetCaster();
+		return m_abilityResults != null
+			? m_abilityResults.GetCaster()
+			: m_effectResults?.GetCaster();
 	}
 
 	// removed in rogues

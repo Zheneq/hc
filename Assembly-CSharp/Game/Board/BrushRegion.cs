@@ -132,8 +132,12 @@ public class BrushRegion : BoardRegion
 
         m_borderVfxListFunctioning.Clear();
         m_borderVfxListDisrupted.Clear();
-        GameObject functioningPrefab = HighlightUtils.Get()?.m_brushFunctioningBorderPrefab;
-        GameObject disruptedPrefab = HighlightUtils.Get()?.m_brushDisruptedBorderPrefab;
+        GameObject functioningPrefab = HighlightUtils.Get() != null
+            ? HighlightUtils.Get().m_brushFunctioningBorderPrefab
+            : null;
+        GameObject disruptedPrefab = HighlightUtils.Get() != null
+            ? HighlightUtils.Get().m_brushDisruptedBorderPrefab
+            : null;
         foreach (KeyValuePair<BoardSquare, byte> flag in m_exteriorSquareFlags)
         {
             AddSideVfxPrefabs(

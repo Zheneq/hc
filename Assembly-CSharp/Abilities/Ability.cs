@@ -1400,7 +1400,7 @@ public class Ability : MonoBehaviour
 
 	public bool IsAbilitySelected()
 	{
-		AbilityData abilityData = ActorData?.GetAbilityData();
+		AbilityData abilityData = ActorData != null ? ActorData.GetAbilityData() : null;
 		return abilityData != null && abilityData.GetSelectedAbility() == this;
 	}
 
@@ -2876,22 +2876,26 @@ public class Ability : MonoBehaviour
 
 	protected Passive GetPassiveOfType(Type passiveType)
 	{
-		return GetComponent<PassiveData>()?.GetPassiveOfType(passiveType);
+		PassiveData passiveData = GetComponent<PassiveData>();
+		return passiveData != null ? passiveData.GetPassiveOfType(passiveType) : null;
 	}
 
 	protected T GetPassiveOfType<T>() where T : Passive
 	{
-		return GetComponent<PassiveData>()?.GetPassiveOfType<T>();
+		PassiveData passiveData = GetComponent<PassiveData>();
+		return passiveData != null ? passiveData.GetPassiveOfType<T>() : null;
 	}
 
 	protected Ability GetAbilityOfType(Type abilityType)
 	{
-		return GetComponent<AbilityData>()?.GetAbilityOfType(abilityType);
+		AbilityData abilityData = GetComponent<AbilityData>();
+		return abilityData != null ? abilityData.GetAbilityOfType(abilityType) : null;
 	}
 
 	protected T GetAbilityOfType<T>() where T : Ability
 	{
-		return GetComponent<AbilityData>()?.GetAbilityOfType<T>();
+		AbilityData abilityData = GetComponent<AbilityData>();
+		return abilityData != null ? abilityData.GetAbilityOfType<T>() : null;
 	}
 
 	protected AbilityData.ActionType GetActionTypeOfAbility(Ability ability)

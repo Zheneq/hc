@@ -120,7 +120,8 @@ public class SparkBeamTrackerComponent : NetworkBehaviour
 		}
 		if (m_actorData.GetActorTurnSM().CurrentState == TurnStateEnum.TARGETING_ACTION)
 		{
-			Ability ability = m_actorData.GetAbilityData()?.GetLastSelectedAbility();
+			AbilityData abilityData = m_actorData.GetAbilityData();
+			Ability ability = abilityData != null ? abilityData.GetLastSelectedAbility() : null;
 			if (ability != null)
 			{
 				return ability is SparkBasicAttack || ability is SparkHealingBeam;
