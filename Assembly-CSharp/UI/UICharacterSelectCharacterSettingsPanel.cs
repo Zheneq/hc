@@ -151,10 +151,12 @@ public class UICharacterSelectCharacterSettingsPanel : MonoBehaviour
         {
             OpenTab(TabPanel.Abilities);
         }
-        else if (data.selectedObject == m_catalystTabBtn.spriteController.gameObject
-                 && GameManager.Get().GameplayOverrides.EnableCards)
+        else if (data.selectedObject == m_catalystTabBtn.spriteController.gameObject)
         {
-            OpenTab(TabPanel.Catalysts);
+            if (GameManager.Get().GameplayOverrides.EnableCards)
+            {
+                OpenTab(TabPanel.Catalysts);
+            }
         }
         else if (data.selectedObject == m_tauntsTabBtn.spriteController.gameObject)
         {
