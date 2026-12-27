@@ -106,10 +106,12 @@ public class GrydKnockbackTrap : Ability
     {
         AbilityMod_ThiefHiddenTrap mod = modAsBase as AbilityMod_ThiefHiddenTrap;
         
-        // reactor
-        // m_trapFieldInfo.AddTooltipTokens(tokens, "GroundEffect");
+#if VANILLA
+        m_trapFieldInfo.AddTooltipTokens(tokens, "GroundEffect");
+#else
         // rogues
         GetTrapFieldInfo().AddTooltipTokens(tokens, "GroundEffect");
+#endif
         
         AddTokenInt(
             tokens,
