@@ -698,8 +698,18 @@ public class GameFlow : NetworkBehaviour
                     playerObject.GetComponent<PlayerData>().m_player = player;
                     ActorData actorData = playerObject.GetComponent<ActorData>();
                     
+                    // custom
                     // TODO check. There was no playerControllerId in rogues. 0 is supposed to be actual player.
-                    NetworkServer.ReplacePlayerForConnection(conn, actorData.gameObject, 0);
+                    NetworkServer.ReplacePlayerForConnection(conn, playerObject, 0);
+                    // rogues
+                    // NetworkServer.ReplacePlayerForConnection(conn, actorData.gameObject);
+
+                    // custom - spectators have no actor
+                    if (actorData == null)
+                    {
+                        continue;
+                    }
+                    // end custom
                     
                     if (actorData.HasBotController)
                     {
@@ -1141,6 +1151,13 @@ public class GameFlow : NetworkBehaviour
         if (!spawnedPrimaryPlayer)
         {
             Log.Error("No primary Player for connection playerId: " + playerID);
+            // custom
+            if (playerDetails.IsSpectator && !playerDetails.m_replayGenerator)
+            {
+                Log.Info($"Starting game without spectator {playerID.m_accountId}");
+            }
+            else
+            // end custom
             if (playerID.m_accountId != 0)
             {
                 Log.Error($"Will not start game because account {playerID.m_accountId} failed to load");

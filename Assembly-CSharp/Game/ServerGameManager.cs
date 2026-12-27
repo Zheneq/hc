@@ -1161,24 +1161,40 @@ public class ServerGameManager : MonoBehaviour
 			return;
 		}
 		bool isWaitingForPlayers = false;
+		bool isWaitingForSpectators = false; // custom
 		foreach (ServerPlayerState serverPlayerState in m_serverPlayerStates.Values)
 		{
 			if (serverPlayerState.PlayerInfo != null
 			    && serverPlayerState.SessionInfo != null
 			    && (serverPlayerState.ConnectionPersistent == null || serverPlayerState.ConnectionPersistent.connectionId < 0))
 			{
+				// custom
+				if (serverPlayerState.PlayerInfo.LobbyPlayerInfo.IsSpectator)
+				{
+					// once replaced, the spectator is not waited for anymore
+					isWaitingForSpectators |= !serverPlayerState.ReplacedWithBots;
+					continue;
+				}
+				// end custom
+
 				isWaitingForPlayers = true;
 				break;
 			}
 		}
 		bool isTimeOut = Time.unscaledTime - gameManager.GameStatusTime >= commonServerConfig.GameServerClientConnectTimeout.TotalSeconds;
-		if (isWaitingForPlayers && isTimeOut)
+		if ((isWaitingForPlayers || isWaitingForSpectators) && isTimeOut) // custom isWaitingForSpectators
 		{
 			foreach (ServerPlayerState serverPlayerState in m_serverPlayerStates.Values)
 			{
 				if (serverPlayerState.PlayerInfo != null
 				    && serverPlayerState.SessionInfo != null
-				    && (serverPlayerState.ConnectionPersistent == null || !serverPlayerState.ConnectionPersistent.isReady))
+				    && (serverPlayerState.ConnectionPersistent == null
+				        // custom - a missing spectator must not get players who are still loading disconnected
+				        || (isWaitingForPlayers
+				            ? !serverPlayerState.ConnectionPersistent.isReady
+				            : serverPlayerState.ConnectionPersistent.connectionId < 0)))
+				        // rogues
+				        // || !serverPlayerState.ConnectionPersistent.isReady))
 				{
 					Log.Info($"Player {serverPlayerState.PlayerInfo.Handle}[{serverPlayerState.SessionInfo.AccountId}] " +
 					         $"has failed to connect to game {gameManager.GameInfo.Name}, and will now be controlled by a bot " +
@@ -1188,9 +1204,12 @@ public class ServerGameManager : MonoBehaviour
 				}
 			}
 			isWaitingForPlayers = false;
+			isWaitingForSpectators = false; // custom
 		}
 
-		if (!isWaitingForPlayers && gameManager.GameStatus == GameStatus.Connecting)
+		if (!isWaitingForPlayers
+		    && !isWaitingForSpectators // custom
+		    && gameManager.GameStatus == GameStatus.Connecting)
 		{
 			SetGameStatus(GameStatus.Connected);
 			SetGameStatus(GameStatus.Authenticated);
@@ -2006,7 +2025,13 @@ public class ServerGameManager : MonoBehaviour
 			{
 				continue;
 			}
-			
+
+			// the match does not depend on spectators
+			if (serverPlayerState.PlayerInfo.LobbyPlayerInfo.IsSpectator)
+			{
+				continue;
+			}
+
 			if (serverPlayerState.ConnectionPersistent == null
 			     || serverPlayerState.ConnectionPersistent.connectionId <= 0)
 			{
