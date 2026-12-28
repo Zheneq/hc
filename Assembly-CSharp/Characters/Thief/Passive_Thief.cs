@@ -38,7 +38,9 @@ public class Passive_Thief : Passive
 		m_alliesVisibleAtStartOfCombat.Clear();
 		foreach (ActorData actorData in GameFlowData.Get().GetAllTeamMembers(Owner.GetTeam()))
 		{
-			if (GameplayUtils.IsPlayerControlled(actorData) && actorData.IsActorVisibleToAnyEnemy())
+			if (actorData != Owner // custom
+			    && GameplayUtils.IsPlayerControlled(actorData)
+			    && actorData.IsActorVisibleToAnyEnemy())
 			{
 				m_alliesVisibleAtStartOfCombat.Add(actorData);
 			}
