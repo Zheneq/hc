@@ -388,6 +388,13 @@ public class MantaCreateBarriers : Ability
 			else if (GetDamageOnCast() > 0)
 			{
 				actorHitResults.AddBaseDamage(GetDamageOnCast());
+				// custom
+				BoardSquare hitSquare = actorData.GetCurrentBoardSquare();
+				if (!caster.GetCurrentBoardSquare().GetLOS(hitSquare.x, hitSquare.y))
+				{
+					actorHitResults.AddHitResultsTag(HitResultsTags.HittingThroughWalls);
+				}
+				// end custom
 			}
 			if (isNotCaster)
 			{
@@ -412,6 +419,12 @@ public class MantaCreateBarriers : Ability
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.MantaStats.NumEnemiesHitByUltCast);
 		}
+		// custom
+		if (results.BaseDamage > 0 && results.HasHitResultsTag(HitResultsTags.HittingThroughWalls))
+		{
+			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.MantaStats.NumHitsThroughWalls);
+		}
+		// end custom
 	}
 #endif
 }
