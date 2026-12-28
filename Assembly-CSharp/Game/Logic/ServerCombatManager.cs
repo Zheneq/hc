@@ -898,6 +898,20 @@ public class ServerCombatManager : MonoBehaviour
                     }
                 }
             }
+
+            // custom
+            foreach (UnresolvedHealthChange change in m_unresolvedHealthChanges[actor])
+            {
+                if (change.type == UnresolvedHealthChange.HealthChangeType.Healing
+                    && change.src != null
+                    && change.src.IsCharacterSpecificAbility(change.caster))
+                {
+                    float healingShare = change.finalHealthAdjust / (float)healFromAbilities;
+                    int amount = Mathf.RoundToInt(overhealAmountTotal * healingShare);
+                    change.src.Ability.OnOverhealed(change.caster, actor, amount);
+                }
+            }
+            // end custom
         }
     }
 

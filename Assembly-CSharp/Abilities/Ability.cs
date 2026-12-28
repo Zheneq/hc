@@ -2139,6 +2139,12 @@ public class Ability : MonoBehaviour
     {
     }
 
+    // custom
+    // Called when hit points are resolved, with this heal's share of the healing over the target's maximum
+    public virtual void OnOverhealed(ActorData caster, ActorData target, int overhealAmount)
+    {
+    }
+
     // added in rogues
     public virtual void OnEffectAbsorbedDamage(ActorData effectCaster, int damageAbsorbed)
     {

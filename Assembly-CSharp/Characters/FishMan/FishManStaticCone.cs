@@ -513,6 +513,12 @@ public class FishManStaticCone : Ability
 			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.FishManStats.HealingFromHealCone, results.FinalHealing);
 		}
 	}
+
+	// custom
+	public override void OnOverhealed(ActorData caster, ActorData target, int overhealAmount)
+	{
+		caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.FishManStats.HealingFromHealCone, -overhealAmount);
+	}
 #endif
 
 	private int GetDamageForSweepAngle(float sweepAngle)
