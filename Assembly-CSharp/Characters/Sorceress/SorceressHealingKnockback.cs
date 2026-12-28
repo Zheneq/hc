@@ -240,7 +240,7 @@ public class SorceressHealingKnockback : Ability
 	// added in rogues
 	public override void OnExecutedActorHit_Effect(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		if (results.HasKnockback)
+		if (results.HasKnockback && !target.GetActorStatus().IsKnockbackImmune()) // custom immunity check
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.DigitalSorceressStats.KnockbacksFromHeal);
 		}
