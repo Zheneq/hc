@@ -355,7 +355,7 @@ public class SpaceMarineDropPod : Ability
 		{
 			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.SpaceMarineStats.DamageDealtByUlt, results.FinalDamage);
 		}
-		if (results.FinalHealing > 0)
+		if (results.FinalHealing > 0 && caster != target) // custom caster != target
 		{
 			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.SpaceMarineStats.HealingDealtByUlt, results.FinalHealing);
 		}
