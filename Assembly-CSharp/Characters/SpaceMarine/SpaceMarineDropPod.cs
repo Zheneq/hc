@@ -359,7 +359,8 @@ public class SpaceMarineDropPod : Ability
 		{
 			caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.SpaceMarineStats.HealingDealtByUlt, results.FinalHealing);
 		}
-		if (results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+		if ((results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+		    && !target.GetActorStatus().IsMovementDebuffImmune()) // custom immunity check
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.SpaceMarineStats.NumSlowsPlusRootsApplied);
 		}

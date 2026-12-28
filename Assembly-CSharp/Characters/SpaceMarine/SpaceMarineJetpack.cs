@@ -226,7 +226,8 @@ public class SpaceMarineJetpack : Ability
 	// added in rogues
 	public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
 	{
-		if (results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+		if ((results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+		    && !target.GetActorStatus().IsMovementDebuffImmune()) // custom immunity check
 		{
 			caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.SpaceMarineStats.NumSlowsPlusRootsApplied);
 		}
