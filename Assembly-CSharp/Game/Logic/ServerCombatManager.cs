@@ -320,7 +320,9 @@ public class ServerCombatManager : MonoBehaviour
 					damage_incomingNormal,
 					damage_incomingVulnerable,
 					damage_incomingArmored,
-					damage_incomingModified);
+					damage_incomingModified,
+					damageOrigin, // custom
+					ignoreCoverMinDist); // custom
 			}
 			else
 			{

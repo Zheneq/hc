@@ -172,20 +172,19 @@ public class Passive_Valkyrie : Passive
 	// non-chasers ahead of chasers. Evades and knockbacks are never chases, so this only matters for a mixed normal
 	// movement collection.
 	
-	// custom: OnMovementResultsGathered in rogues, but it's called for normal movement and then again for chases,
-	// and not called at all if nobody moves
-	public override void OnAbilitiesDone()
+	// DamageMitigatedByCoverOnTurnsWithGuard is counted per hit in ValkyrieGuardEndingEffect.
+	// In rogues any cover counted, not just the shield. Also, OnMovementResultsGathered is called for normal movement
+	// and then again for chases, and not called at all if nobody moves.
 	// rogues
-	// 	public override void OnMovementResultsGathered(MovementCollection stabilizedMovements)
-	{
-		base.OnAbilitiesDone(); // custom, no base call in rogues
-		if (ServerEffectManager.Get().HasEffectByCaster(Owner, Owner, typeof(ValkyrieGuardEndingEffect)))
-		{
-			Owner.GetFreelancerStats().AddToValueOfStat(
-				FreelancerStats.ValkyrieStats.DamageMitigatedByCoverOnTurnsWithGuard,
-				Owner.GetActorBehavior().serverIncomingDamageReducedByCoverThisTurn);
-		}
-	}
+	// public override void OnMovementResultsGathered(MovementCollection stabilizedMovements)
+	// {
+	// 	if (ServerEffectManager.Get().HasEffectByCaster(Owner, Owner, typeof(ValkyrieGuardEndingEffect)))
+	// 	{
+	// 		Owner.GetFreelancerStats().AddToValueOfStat(
+	// 			FreelancerStats.ValkyrieStats.DamageMitigatedByCoverOnTurnsWithGuard,
+	// 			Owner.GetActorBehavior().serverIncomingDamageReducedByCoverThisTurn);
+	// 	}
+	// }
 
 	//Added in rouges
 	private void OnKnockbackMovementHitExecuted(ActorData target, ActorHitResults hitRes)

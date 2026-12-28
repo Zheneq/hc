@@ -772,6 +772,18 @@ public class Effect
 		}
 	}
 
+	// custom
+	// Whether the target wouldn't be in cover without this effect. Only asked about hits that are in cover
+	public virtual bool IsGivingCoverFrom(Vector3 damageOrigin, bool ignoreCoverMinDist)
+	{
+		return false;
+	}
+
+	// custom
+	public virtual void OnCalculatedDamageReducedFromCoverGrantedByThisEffect(int damageReduced)
+	{
+	}
+
 	public virtual void OnAbsorbedDamage(int damageAbsorbed)
 	{
 		if (Parent.IsAbility())

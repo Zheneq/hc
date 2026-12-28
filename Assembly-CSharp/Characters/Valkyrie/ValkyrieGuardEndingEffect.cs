@@ -140,6 +140,21 @@ public class ValkyrieGuardEndingEffect : StandardActorEffect
 		}
 	}
 
+	// custom
+	// The shield is the only temporary cover there is, so it made the difference if there's no cover without it
+	public override bool IsGivingCoverFrom(Vector3 damageOrigin, bool ignoreCoverMinDist)
+	{
+		return !Caster.GetActorCover().IsInCoverWithoutTempCover(damageOrigin, ignoreCoverMinDist);
+	}
+
+	// custom
+	public override void OnCalculatedDamageReducedFromCoverGrantedByThisEffect(int damageReduced)
+	{
+		Caster.GetFreelancerStats().AddToValueOfStat(
+			FreelancerStats.ValkyrieStats.DamageMitigatedByCoverOnTurnsWithGuard,
+			damageReduced);
+	}
+
 	public override void GatherResultsInResponseToActorHit(ActorHitResults incomingHit, ref List<AbilityResults_Reaction> reactions, bool isReal)
 	{
 		if (m_techPointGainPerCoveredHit == 0

@@ -978,6 +978,36 @@ public class ActorCover : NetworkBehaviour
 			// , out strongestCover  // rogues
 			);
 	}
+	
+#if SERVER
+	// custom
+	public bool IsInCoverWithoutTempCover(Vector3 damageOrigin, bool ignoreMinDist)
+	{
+		BoardSquare square = m_owner.GetCurrentBoardSquare();
+		if (square == null)
+		{
+			return false;
+		}
+		if (ignoreMinDist)
+		{
+			List<CoverDirections> list = null;
+			return GetNumCoverSourcesByDirectionOnly(
+				damageOrigin,
+				square,
+				ref list,
+				null,
+				null,
+				m_cachedHasCoverFromBarriers,
+				true) > 0;
+		}
+		return IsInCoverWrt(
+			damageOrigin,
+			square,
+			null,
+			null,
+			m_cachedHasCoverFromBarriers);
+	}
+#endif
 
 	public bool IsInCoverForDirection(CoverDirections dir)
 	{

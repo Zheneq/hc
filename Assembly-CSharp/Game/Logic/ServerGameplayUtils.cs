@@ -862,6 +862,7 @@ public static class ServerGameplayUtils
 		private List<ActorData> m_actorsGivingVulnerableToTarget;
 		private List<Effect> m_effectsGivingArmoredToTarget;
 		private List<ActorData> m_actorsGivingArmoredToTarget;
+		private List<Effect> m_effectsGivingCoverToTarget; // custom
 
 		public int m_damageAddedFromEmpowered;
 		public int m_damageMitigatedFromWeakened;
@@ -879,7 +880,9 @@ public static class ServerGameplayUtils
 			int damage_incomingNormal,
 			int damage_incomingVulnerable,
 			int damage_incomingArmored,
-			int damageBeforeCover)
+			int damageBeforeCover,
+			Vector3 damageOrigin, // custom
+			bool ignoreCoverMinDist) // custom
 		{
 			m_caster = caster;
 			m_target = target;
@@ -962,6 +965,14 @@ public static class ServerGameplayUtils
 			if (damageBeforeCover != damage_actual)
 			{
 				m_damageMitigatedFromCover = damageBeforeCover - damage_actual;
+				// custom
+				List<Effect> targetEffects = ServerEffectManager.Get().GetActorEffects(target);
+				if (targetEffects != null)
+				{
+					m_effectsGivingCoverToTarget = targetEffects
+						.FindAll(e => e != null && e.IsGivingCoverFrom(damageOrigin, ignoreCoverMinDist));
+				}
+				// end custom
 			}
 			else
 			{
@@ -1017,6 +1028,15 @@ public static class ServerGameplayUtils
 			{
 				m_target.GetActorBehavior().OnCalculatedDamageAdjustmentsOfHitOnMe(m_damageAddedFromEmpowered, m_damageMitigatedFromWeakened, m_damageAddedFromVulnerable, m_damageMitigatedFromArmored, m_damageMitigatedFromCover);
 			}
+			// custom
+			if (m_effectsGivingCoverToTarget != null)
+			{
+				foreach (Effect effect in m_effectsGivingCoverToTarget)
+				{
+					effect.OnCalculatedDamageReducedFromCoverGrantedByThisEffect(m_damageMitigatedFromCover);
+				}
+			}
+			// end custom
 			if (m_actorsGivingEmpoweredToCaster != null)
 			{
 				foreach (ActorData actorData in m_actorsGivingEmpoweredToCaster)
