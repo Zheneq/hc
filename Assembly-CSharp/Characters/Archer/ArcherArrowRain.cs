@@ -427,7 +427,8 @@ public class ArcherArrowRain : Ability
     // added in rogues
     public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
     {
-        if (results.AppliedStatus(StatusType.Rooted))
+        if (results.AppliedStatus(StatusType.Rooted)
+            && !target.GetActorStatus().IsMovementDebuffImmune()) // custom immunity check
         {
             caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.ArcherStats.ArrowRainNumEnemiesRooted);
         }
