@@ -166,7 +166,8 @@ public class IceborgIcicle : GenericAbility_Container
     // custom
     public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
     {
-	    if (results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+	    if ((results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+	        && !target.GetActorStatus().IsMovementDebuffImmune())
 	    {
 		    caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.IceborgStats.NumSlowsPlusRootsApplied);
 	    }
