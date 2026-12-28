@@ -22,6 +22,12 @@ public class Passive_Thief : Passive
 		m_alliesVisibleAtStartOfCombat.Remove(allyActor);
 	}
 
+	// custom
+	public override void OnPowerUpPickedUp(PowerUp powerUp)
+	{
+		Owner.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.ThiefStats.PowerUpsStolen);
+	}
+
 	// added in rogues
 	public override void OnAbilityPhaseStart(AbilityPriority phase)
 	{

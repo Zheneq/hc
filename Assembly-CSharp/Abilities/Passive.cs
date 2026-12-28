@@ -49,6 +49,12 @@ public class Passive : MonoBehaviour
     {
     }
 
+    // custom
+    // Not called for power-ups stolen with an ability
+    public virtual void OnPowerUpPickedUp(PowerUp powerUp)
+    {
+    }
+
     public virtual void OnDied(List<UnresolvedHealthChange> killers)
     {
     }

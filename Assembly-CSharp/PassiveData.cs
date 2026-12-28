@@ -87,6 +87,15 @@ public class PassiveData : MonoBehaviour
 		}
 	}
 
+	// custom
+	public void OnPowerUpPickedUp(PowerUp powerUp)
+	{
+		foreach (Passive passive in m_passives)
+		{
+			passive.OnPowerUpPickedUp(powerUp);
+		}
+	}
+
 	public void OnDied(List<UnresolvedHealthChange> killers)
 	{
 		Passive[] passives = m_passives;

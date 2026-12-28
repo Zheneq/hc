@@ -914,6 +914,12 @@ public class PowerUp : NetworkBehaviour
     // server-only
     public void OnPickedUp(ActorData user)
     {
+        // custom, PickedUpOutsideResolution gets here twice
+        if (!m_pickedUp && user.GetPassiveData() != null)
+        {
+            user.GetPassiveData().OnPowerUpPickedUp(this);
+        }
+        // end custom
         m_pickedUp = true;
         CallRpcOnPickedUp(user.ActorIndex);
         EventLogMessage eventLogMessage = new EventLogMessage("match", "ActorPickup");
