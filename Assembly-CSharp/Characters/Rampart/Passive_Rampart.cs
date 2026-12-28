@@ -78,6 +78,8 @@ public class Passive_Rampart : Passive
 		{
 			Vector3 center = Owner.GetFreePos() + 0.5f * Board.Get().squareSize * m_shieldFacingDir;
 			Barrier barrier = new Barrier("Rampart Shield", center, m_shieldFacingDir, Owner, GetShieldBarrierData());
+			// NOTE: Rampart has no RampartAimShield, so the source is null and blocks won't react.
+			// Unreachable while Bulwark and dash catalysts are both full actions.
 			barrier.SetSourceAbility(Owner.GetAbilityData().GetAbilityOfType(typeof(RampartAimShield)));
 			m_shieldBarrier = barrier;
 			BarrierManager.Get().AddBarrier(barrier, false, out _);  // , false in rogues
