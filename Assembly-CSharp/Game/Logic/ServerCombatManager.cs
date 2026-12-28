@@ -989,6 +989,16 @@ public class ServerCombatManager : MonoBehaviour
             int unresolvedTechPointLoss = actorData.UnresolvedTechPointLoss;
             actorData.UnresolvedTechPointGain = 0;
             actorData.UnresolvedTechPointLoss = 0;
+            // custom
+            int wastedGain = Mathf.Max(
+                0,
+                actorData.TechPoints + unresolvedTechPointGain - unresolvedTechPointLoss - actorData.GetMaxTechPoints());
+            if (actorData.GetPassiveData() != null)
+            {
+                actorData.GetPassiveData().OnResolvedEnergy(unresolvedTechPointGain, wastedGain);
+            }
+
+            // end custom
             actorData.SetTechPoints(actorData.TechPoints + unresolvedTechPointGain - unresolvedTechPointLoss);
 
             // rogues

@@ -25,6 +25,7 @@ public class ActorHitResults
     private bool m_ignoreTechpointInteractionsForHit;
     private int m_baseTechPointsGain;
     private int m_finalTechPointsGain;
+    private int m_finalTechPointsGainFromDamage; // custom
     private int m_baseTechPointsLoss;
     private int m_finalTechPointsLoss;
     private int m_baseTechPointGainOnCaster;
@@ -891,6 +892,13 @@ public class ActorHitResults
                 m_hitParameters.Target,
                 m_finalTechPointsGain,
                 m_hitParameters.DamageSource);
+            // custom
+            if (m_finalTechPointsGainFromDamage > 0 && m_hitParameters.Target.GetPassiveData() != null)
+            {
+                m_hitParameters.Target.GetPassiveData().OnUnresolvedEnergyFromDamage(m_finalTechPointsGainFromDamage);
+            }
+
+            // end custom
             if (m_hitParameters.Caster.GetTeam() == m_hitParameters.Target.GetTeam()
                 && m_hitParameters.Caster != m_hitParameters.Target // custom
                 && m_hitParameters.Caster.GetActorBehavior() != null)
@@ -1432,6 +1440,7 @@ public class ActorHitResults
             }
 
             m_finalTechPointsGain += energyGainOnDamage;
+            m_finalTechPointsGainFromDamage = energyGainOnDamage; // custom
         }
 
         m_energyStatAdjustOnTarget.CalculateAdjustments();

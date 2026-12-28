@@ -50,6 +50,18 @@ public class Passive : MonoBehaviour
     }
 
     // custom
+    // Energy gained for taking damage, as the hit lands
+    public virtual void OnUnresolvedEnergyFromDamage(int amount)
+    {
+    }
+
+    // custom
+    // wastedGain is the part of the gain that didn't fit under the maximum
+    public virtual void OnResolvedEnergy(int gain, int wastedGain)
+    {
+    }
+
+    // custom
     // Not called for power-ups stolen with an ability
     public virtual void OnPowerUpPickedUp(PowerUp powerUp)
     {

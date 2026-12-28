@@ -1,5 +1,7 @@
 ﻿// ROGUES
 // SERVER
+using UnityEngine;
+
 public class Passive_RageBeast : Passive
 {
 	public int m_techPointLossOnRespawnIfFull;
@@ -7,6 +9,8 @@ public class Passive_RageBeast : Passive
 #if SERVER
 	// added in rogues
 	private RageBeastUltimate m_ultAbility;
+	// custom
+	private int m_unresolvedEnergyFromDamage;
 
 	// added in rogues
 	protected override void OnStartup()
@@ -47,15 +51,34 @@ public class Passive_RageBeast : Passive
 		}
 	}
 
-	// added in rogues
-	public override void OnDamaged(ActorData damageCaster, DamageSource damageSource, int damageAmount)
+	// custom
+	public override void OnUnresolvedEnergyFromDamage(int amount)
 	{
-		base.OnDamaged(damageCaster, damageSource, damageAmount);
-		int num = Owner.GetActorStats().CalculateEnergyGainOnDamage(damageAmount, null);
-		if (num > 0)
-		{
-			Owner.GetFreelancerStats().AddToValueOfStat(FreelancerStats.RageBeastStats.EnergyGainedFromDamageTaken, num);
-		}
+		m_unresolvedEnergyFromDamage += amount;
 	}
+
+	// custom
+	public override void OnResolvedEnergy(int gain, int wastedGain)
+	{
+		if (m_unresolvedEnergyFromDamage > 0 && gain > 0)
+		{
+			int wastedFromDamage = Mathf.RoundToInt(wastedGain * (m_unresolvedEnergyFromDamage / (float)gain));
+			Owner.GetFreelancerStats().AddToValueOfStat(
+				FreelancerStats.RageBeastStats.EnergyGainedFromDamageTaken,
+				m_unresolvedEnergyFromDamage - wastedFromDamage);
+		}
+		m_unresolvedEnergyFromDamage = 0;
+	}
+
+	// rogues, counted energy over the maximum, and Energized as of when hit points are resolved
+	// public override void OnDamaged(ActorData damageCaster, DamageSource damageSource, int damageAmount)
+	// {
+	// 	base.OnDamaged(damageCaster, damageSource, damageAmount);
+	// 	int num = Owner.GetActorStats().CalculateEnergyGainOnDamage(damageAmount, null);
+	// 	if (num > 0)
+	// 	{
+	// 		Owner.GetFreelancerStats().AddToValueOfStat(FreelancerStats.RageBeastStats.EnergyGainedFromDamageTaken, num);
+	// 	}
+	// }
 #endif
 }

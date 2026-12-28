@@ -88,6 +88,24 @@ public class PassiveData : MonoBehaviour
 	}
 
 	// custom
+	public void OnUnresolvedEnergyFromDamage(int amount)
+	{
+		foreach (Passive passive in m_passives)
+		{
+			passive.OnUnresolvedEnergyFromDamage(amount);
+		}
+	}
+
+	// custom
+	public void OnResolvedEnergy(int gain, int wastedGain)
+	{
+		foreach (Passive passive in m_passives)
+		{
+			passive.OnResolvedEnergy(gain, wastedGain);
+		}
+	}
+
+	// custom
 	public void OnPowerUpPickedUp(PowerUp powerUp)
 	{
 		foreach (Passive passive in m_passives)
