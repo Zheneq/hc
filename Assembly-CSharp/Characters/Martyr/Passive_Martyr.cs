@@ -119,7 +119,7 @@ public class Passive_Martyr : Passive
         DamageReceivedThisTurn = 0;
         m_damageFromRedirectThisTurn = 0;
         m_syncComponent.NetworkCrystalsSpentThisTurn = m_automaticCrystalBonus;
-        if (Owner.TechPoints == Owner.GetMaxTechPoints())
+        if (Owner.TechPoints == Owner.GetMaxTechPoints() && !Owner.IsDead()) // custom IsDead check
         {
             Owner.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.MartyrStats.TurnsWithMaxEnergy);
         }
