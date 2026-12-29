@@ -50,6 +50,8 @@
     "Random_Character_Tank@Global": "Select a random character in the category Frontliner",
     "Random_Character_Support@Global": "Select a random character in the category Support",
 
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Highest number of consecutive turns you swept the beam of [ABILITY_4], not counting the activation turn",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Sticky Bomb",
     "StatusIcon_1001_BuffName@AbilitiesData": "Sticky Bomb",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -147,6 +149,9 @@
     "Random_Character_Tank@Global": "Выбрать случайного персонажа в категории Фронтлайнер",
     "Random_Character_Support@Global": "Выбрать случайного персонажа в категории Поддержка",
 
+    "FreelancerStat_Exo_3_Name@FreelancerStats": "[ABILITY_4]: Перемещений луча подряд",
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Максимальное кол-во ходов подряд, когда вы перемещали луч способности [ABILITY_4], не считая хода активации",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Липкая бомба",
     "StatusIcon_1001_BuffName@AbilitiesData": "Липкая бомба",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "Бомба взрывается на следующий ход после атаки и наносит непрямой урон.",
@@ -242,6 +247,8 @@
     "Random_Character_Tank@Global": "选择前线类别中的随机角色",
     "Random_Character_Support@Global": "选择支援类别中的随机角色",
 
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "使用[ABILITY_4]连续横扫光束的最大回合数（不计发动回合）",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "黏性炸弹",
     "StatusIcon_1001_BuffName@AbilitiesData": "黏性炸弹",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -336,6 +343,8 @@
     "Random_Character_Tank@Global": "Sélectionner un personnage aléatoire dans la catégorie Frontliner",
     "Random_Character_Support@Global": "Sélectionner un personnage aléatoire dans la catégorie Soutien",
 
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Nombre maximum de tours consécutifs où vous avez balayé la zone avec le rayon de [ABILITY_4], sans compter le tour d'activation",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Bombe collante",
     "StatusIcon_1001_BuffName@AbilitiesData": "Bombe collante",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -428,6 +437,9 @@
     "Random_Character_Firepower@Global": "Zufälligen Charakter der Kategorie Feuerkraft auswählen",
     "Random_Character_Tank@Global": "Zufälligen Charakter der Kategorie Frontkämpfer auswählen",
     "Random_Character_Support@Global": "Zufälligen Charakter der Kategorie Unterstützung auswählen",
+
+    "FreelancerStat_Exo_3_Name@FreelancerStats": "[ABILITY_4]: Schwenks in Folge",
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Die höchste Anzahl aufeinanderfolgender Runden, in denen du den Strahl von \"[ABILITY_4]\" geschwenkt hast, ohne die Aktivierungsrunde.",
 
     "StatusIcon_1001_PopupText@AbilitiesData": "Haftbombe",
     "StatusIcon_1001_BuffName@AbilitiesData": "Haftbombe",
@@ -523,6 +535,9 @@
     "Random_Character_Tank@Global": "Seleziona un personaggio casuale nella categoria Frontline",
     "Random_Character_Support@Global": "Seleziona un personaggio casuale nella categoria Supporto",
 
+    "FreelancerStat_Exo_3_Name@FreelancerStats": "[ABILITY_4]: Spostamenti Consecutivi",
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Numero massimo di turni consecutivi in cui hai spostato il raggio di [ABILITY_4], escluso il turno di attivazione",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Bombe Adesive",
     "StatusIcon_1001_BuffName@AbilitiesData": "Bombe Adesive",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -616,6 +631,9 @@
     "Random_Character_Firepower@Global": "무작위 화력 캐릭터 선택",
     "Random_Character_Tank@Global": "무작위 전방 캐릭터 선택",
     "Random_Character_Support@Global": "무작위 지원 캐릭터 선택",
+
+    "FreelancerStat_Exo_3_Name@FreelancerStats": "[ABILITY_4]: 연속 회전",
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "[ABILITY_4]: 광선을 연속으로 회전시킨 최대 턴 수 (최초 시전 턴 제외)",
 
     "StatusIcon_1001_PopupText@AbilitiesData": "끈끈이 폭탄",
     "StatusIcon_1001_BuffName@AbilitiesData": "끈끈이 폭탄",
@@ -712,6 +730,8 @@
     "Random_Character_Tank@Global": "Wybierz losową postać z kategorii Czołg",
     "Random_Character_Support@Global": "Wybierz losową postać z kategorii Wsparcie",
 
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Najwyższa liczba tur z rzędu, w których omieciono promieniami umiejętności [ABILITY_4], nie licząc tury aktywacji",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Bomba Samoprzylepna",
     "StatusIcon_1001_BuffName@AbilitiesData": "Bomba Samoprzylepna",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -806,6 +826,8 @@
     "Random_Character_Tank@Global": "Selecione um personagem aleatório na categoria Linha de Frente",
     "Random_Character_Support@Global": "Selecione um personagem aleatório na categoria Suporte",
 
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "O maior número de turnos consecutivos em que você rotacionou o raio de [ABILITY_4], sem contar o turno de ativação",
+
     "StatusIcon_1001_PopupText@AbilitiesData": "Bomba Adesiva",
     "StatusIcon_1001_BuffName@AbilitiesData": "Bomba Adesiva",
     "StatusIcon_1001_BuffDesc@AbilitiesData": "The bomb explodes on the turn following the attack, dealing indirect damage.",
@@ -899,6 +921,8 @@
     "Random_Character_Firepower@Global": "Selecciona un personaje aleatorio en la categoría Poder de Fuego",
     "Random_Character_Tank@Global": "Selecciona un personaje aleatorio en la categoría Frente",
     "Random_Character_Support@Global": "Selecciona un personaje aleatorio en la categoría Apoyo",
+
+    "FreelancerStat_Exo_3_Description@FreelancerStats": "Mayor número de turnos consecutivos en los que moviste el rayo de [ABILITY_4], sin contar el turno de activación",
 
     "StatusIcon_1001_PopupText@AbilitiesData": "Bomba pegajosa",
     "StatusIcon_1001_BuffName@AbilitiesData": "Bomba pegajosa",
