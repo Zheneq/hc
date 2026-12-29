@@ -22,7 +22,6 @@ public class NanoSmithWeaponsOfWarEffect : Effect
 	private GameObject m_persistentSequencePrefab;
 	private GameObject m_rangeIndicatorSequencePrefab;
 	private GameObject m_bladeSequencePrefab;
-	private bool m_absorbedDamage;
 
 	public NanoSmithWeaponsOfWarEffect(
 		EffectSource parent,
@@ -160,21 +159,28 @@ public class NanoSmithWeaponsOfWarEffect : Effect
 		{
 			component.OnShieldApplied();
 		}
+		// custom
+		if (Parent.Ability is NanoSmithWeaponsOfWar ability)
+		{
+			ability.OnShieldApplied();
+		}
+		// end custom
 		base.OnStart();
 	}
 
-	public override void OnAbsorbedDamage(int damageAbsorbed)
-	{
-		if (!m_absorbedDamage)
-		{
-			m_absorbedDamage = true;
-			Passive_Nanosmith component = Caster.GetComponent<Passive_Nanosmith>();
-			if (component != null)
-			{
-				component.OnShieldAbsorbedDamage();
-			}
-		}
-		base.OnAbsorbedDamage(damageAbsorbed);
-	}
+	// rogues, but this effect has no shield, see NanoSmithWeaponsOfWar.OnEffectAbsorbedDamage
+	// public override void OnAbsorbedDamage(int damageAbsorbed)
+	// {
+	// 	if (!m_absorbedDamage)
+	// 	{
+	// 		m_absorbedDamage = true;
+	// 		Passive_Nanosmith component = Caster.GetComponent<Passive_Nanosmith>();
+	// 		if (component != null)
+	// 		{
+	// 			component.OnShieldAbsorbedDamage();
+	// 		}
+	// 	}
+	// 	base.OnAbsorbedDamage(damageAbsorbed);
+	// }
 }
 #endif

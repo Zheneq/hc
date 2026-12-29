@@ -235,5 +235,30 @@ public class NanoSmithWeaponsOfWar : Ability
 		}
 		return null;
 	}
+
+	// custom
+	private bool m_shieldAbsorbedDamage;
+
+	// custom
+	public void OnShieldApplied()
+	{
+		m_shieldAbsorbedDamage = false;
+	}
+
+	// custom
+	// Called for any shield from this ability (the target effect or shield per turn), but each cast is counted only once
+	public override void OnEffectAbsorbedDamage(ActorData effectCaster, int damageAbsorbed)
+	{
+		if (m_shieldAbsorbedDamage)
+		{
+			return;
+		}
+		m_shieldAbsorbedDamage = true;
+		Passive_Nanosmith component = effectCaster.GetComponent<Passive_Nanosmith>();
+		if (component != null)
+		{
+			component.OnShieldAbsorbedDamage();
+		}
+	}
 #endif
 }
