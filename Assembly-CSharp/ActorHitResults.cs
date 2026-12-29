@@ -995,8 +995,9 @@ public class ActorHitResults
             {
                 Effect effectToRemove = effectRemovalData.m_effectToRemove;
                 List<Effect> effectListToRemoveFrom = effectRemovalData.m_effectListToRemoveFrom;
-                if (effectToRemove != null && effectListToRemoveFrom != null
-                                           && effectListToRemoveFrom.Contains(effectToRemove))
+                if (effectToRemove != null
+                    && effectListToRemoveFrom != null
+                    && effectListToRemoveFrom.Contains(effectToRemove))
                 {
                     ServerEffectManager.Get().RemoveEffect(effectToRemove, effectListToRemoveFrom);
                 }
@@ -1131,10 +1132,12 @@ public class ActorHitResults
         {
             foreach (SpoilSpawnDataForAbilityHit spoilSpawnDataForAbilityHit in m_spoilSpawns)
             {
-                if (m_hitParameters.Ability == null && m_hitParameters.Effect != null
-                                                    && m_hitParameters.Effect.Parent.Ability != null)
+                if (m_hitParameters.Ability == null
+                    && m_hitParameters.Effect != null
+                    && m_hitParameters.Effect.Parent.Ability != null)
                 {
                     Ability ability = m_hitParameters.Effect.Parent.Ability;
+                    // TODO bug in rogues? Was it supposed to be the ability override for SpawnSpoils?
                 }
 
                 spoilSpawnDataForAbilityHit.SpawnSpoils(m_hitParameters.Caster, m_hitParameters.Ability);
@@ -1547,12 +1550,15 @@ public class ActorHitResults
     {
         if (isReal)
         {
-            if (m_spoilSpawns != null && m_spoilSpawns.Count > 0 && m_hitParameters.Ability != null
+            if (m_spoilSpawns != null
+                && m_spoilSpawns.Count > 0
+                && m_hitParameters.Ability != null
                 && m_hitParameters.Caster != null)
             {
                 AbilityPriority runPriority = m_hitParameters.Ability.GetRunPriority();
-                if (runPriority == AbilityPriority.Prep_Defense || runPriority == AbilityPriority.Prep_Offense
-                                                                || runPriority == AbilityPriority.Combat_Damage)
+                if (runPriority == AbilityPriority.Prep_Defense
+                    || runPriority == AbilityPriority.Prep_Offense
+                    || runPriority == AbilityPriority.Combat_Damage)
                 {
                     List<TempSpoilVfxEffect.VfxSpawnData> vfxSpawnData = new List<TempSpoilVfxEffect.VfxSpawnData>();
                     List<SpoilSpawnDataForAbilityHit> finalSpoilSpawns = new List<SpoilSpawnDataForAbilityHit>();
@@ -2054,8 +2060,9 @@ public class ActorHitResults
         }
 
         Ability relevantAbility = m_hitParameters.GetRelevantAbility();
-        if (relevantAbility != null && m_hitParameters.Caster != null
-                                    && m_hitParameters.Caster.GetTeam() != m_hitParameters.Target.GetTeam())
+        if (relevantAbility != null
+            && m_hitParameters.Caster != null
+            && m_hitParameters.Caster.GetTeam() != m_hitParameters.Target.GetTeam())
         {
             if (m_hitParameters.Ability != null)
             {
@@ -2101,9 +2108,10 @@ public class ActorHitResults
 
         if (m_knockbackData != null)
         {
-            desc += "\nKnockback Data, By Actor " + m_knockbackData.m_sourceActor.GetClassName()
-                                                  + " to Actor " + m_knockbackData.m_target.GetClassName()
-                                                  + " KnockbackType " + m_knockbackData.m_type.ToString();
+            desc += "\nKnockback Data, By Actor "
+                    + m_knockbackData.m_sourceActor.GetClassName()
+                    + " to Actor " + m_knockbackData.m_target.GetClassName()
+                    + " KnockbackType " + m_knockbackData.m_type;
         }
 
         desc += "\n";
@@ -2143,9 +2151,9 @@ public class ActorHitResults
             }
 
             // TODO FIREBORG It seems DamageAuraEffect used to reveal effect holder even if holder == caster
-            if (m_hitParameters.Effect != null && m_hitParameters.Effect.Target != null
-                                               && m_hitParameters.Effect.Target.GetTeam()
-                                               != m_hitParameters.Target.GetTeam())
+            if (m_hitParameters.Effect != null
+                && m_hitParameters.Effect.Target != null
+                && m_hitParameters.Effect.Target.GetTeam() != m_hitParameters.Target.GetTeam())
             {
                 updateEffectHolderLastKnownPos = relevantAbility.ShouldRevealEffectHolderOnHostileEffectHit();
             }
@@ -2348,20 +2356,19 @@ public class ActorHitResults
 
     private bool IsCharacterSpecificAbility()
     {
-        return m_hitParameters.GetRelevantAbility() != null && m_hitParameters.Caster != null
-                                                            && m_hitParameters.Caster.GetAbilityData() != null
-                                                            && AbilityData.IsCharacterSpecificAbility(
-                                                                m_hitParameters.Caster.GetAbilityData()
-                                                                    .GetActionTypeOfAbility(
-                                                                        m_hitParameters.GetRelevantAbility()));
+        return m_hitParameters.GetRelevantAbility() != null
+               && m_hitParameters.Caster != null
+               && m_hitParameters.Caster.GetAbilityData() != null
+               && AbilityData.IsCharacterSpecificAbility(
+                   m_hitParameters.Caster
+                       .GetAbilityData()
+                       .GetActionTypeOfAbility(m_hitParameters.GetRelevantAbility()));
     }
 
     public class DamageCalcScratch
     {
         public int m_damageAfterOutgoingMod;
-
         public int m_damageAfterIncomingBuffDebuff;
-
         public int m_damageAfterIncomingBuffDebuffWithCover;
     }
 
