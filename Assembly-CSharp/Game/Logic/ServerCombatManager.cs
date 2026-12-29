@@ -114,7 +114,9 @@ public class ServerCombatManager : MonoBehaviour
         bool isFromMovement) // , out HitChanceBracketType strongestCover in rogues
     {
         ActorCover actorCover = target.GetActorCover();
-        bool ignoresCover = isFromMovement || damageType == DamageType.Barrier || damageType == DamageType.Thorns
+        bool ignoresCover = isFromMovement
+                            || damageType == DamageType.Barrier
+                            || damageType == DamageType.Thorns
                             || src.IgnoresCover;
         // rogues
         //strongestCover = HitChanceBracketType.Default;
@@ -125,9 +127,7 @@ public class ServerCombatManager : MonoBehaviour
 
         if (ignoreCoverMinDist)
         {
-            return actorCover.IsInCoverWrtDirectionOnly(
-                damageOrigin,
-                target.GetCurrentBoardSquare()); // , out strongestCover in rogues
+            return actorCover.IsInCoverWrtDirectionOnly(damageOrigin, target.GetCurrentBoardSquare()); // , out strongestCover in rogues
         }
         else
         {
@@ -167,8 +167,7 @@ public class ServerCombatManager : MonoBehaviour
             damageType,
             isFromMovement); // , out hitChanceBracketType in rogues
         bool casterInCoverWrtTarget = caster != null
-                                      && caster.GetActorCover()
-                                          .IsInCoverWrt(target.GetFreePos()) // , out hitChanceBracketType in rogues
+                                      && caster.GetActorCover().IsInCoverWrt(target.GetFreePos()) // , out hitChanceBracketType in rogues
                                       && !ignoresCover;
         damageBoosted = false;
         damageReduced = false;
@@ -228,8 +227,9 @@ public class ServerCombatManager : MonoBehaviour
                     $"{casterStr} hits {target.DisplayName} for 0 of {baseDamage} due to StatusType.ImmuneToPlayerDamage");
             }
         }
-        else if (damageType == DamageType.Effect && targetStatus.HasStatus(StatusType.EffectImmune)
-                                                 && !isDamageUnpreventable)
+        else if (damageType == DamageType.Effect
+                 && targetStatus.HasStatus(StatusType.EffectImmune)
+                 && !isDamageUnpreventable)
         {
             finalDamage = 0;
             damageStatAdjustments = null;
@@ -252,8 +252,7 @@ public class ServerCombatManager : MonoBehaviour
                     baseDamage,
                     casterInCoverWrtTarget,
                     false,
-                    src.IsAbility()
-                    && AbilityData.IsCard(caster.GetAbilityData().GetActionTypeOfAbility(src.Ability)), // custom
+                    src.IsAbility() && AbilityData.IsCard(caster.GetAbilityData().GetActionTypeOfAbility(src.Ability)), // custom
                     out modifiedDamageNormal,
                     out modifiedDamageEmpowered,
                     out modifiedDamageWeakened);
@@ -350,9 +349,7 @@ public class ServerCombatManager : MonoBehaviour
             // damageReduced = damage_incomingModified < baseDamage;
 
             // custom
-            int damage_actual = Mathf.Max(
-                damageIncomingModifiedWithCover,
-                0); // TODO shouldn't it be damageAfterIncomingBuffDebuffWithCover?
+            int damage_actual = Mathf.Max(damageIncomingModifiedWithCover, 0); // TODO shouldn't it be damageAfterIncomingBuffDebuffWithCover?
             // rogues
             // int damage_actual = damage_incomingModified;
 
@@ -401,8 +398,7 @@ public class ServerCombatManager : MonoBehaviour
         // {
         // 	abilityIndex = src.Ability.CachedActionType;
         // }
-        lifeOnDamage =
-            target.GetActorStats().CalculateLifeOnDamage(finalDamage); // , caster, (int)abilityIndex); in rogues
+        lifeOnDamage = target.GetActorStats().CalculateLifeOnDamage(finalDamage); // , caster, (int)abilityIndex); in rogues
         return finalDamage;
     }
 
