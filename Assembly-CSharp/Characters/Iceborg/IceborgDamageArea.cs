@@ -590,18 +590,17 @@ public class IceborgDamageArea : GenericAbility_Container
     }
 	
     // custom
-    public override void OnExecutedActorHit_Ability(ActorData caster, ActorData target, ActorHitResults results)
+    public override void OnExecutedActorHit_General(ActorData caster, ActorData target, ActorHitResults results)
     {
-	    if ((results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
+	    // If the area isn't moved, it's the effect that hits.
+	    // No base damage means the area has already hit (and slowed) the target this turn, before it was moved.
+	    if (results.BaseDamage > 0
+	        && (results.AppliedStatus(StatusType.Rooted) || results.AppliedStatus(StatusType.Snared))
 	        && !target.GetActorStatus().IsMovementDebuffImmune())
 	    {
 		    caster.GetFreelancerStats().IncrementValueOfStat(FreelancerStats.IceborgStats.NumSlowsPlusRootsApplied);
 	    }
-    }
 
-    // custom
-    public override void OnExecutedActorHit_General(ActorData caster, ActorData target, ActorHitResults results)
-    {
 	    if (results.FinalDamage > 0)
 	    {
 		    caster.GetFreelancerStats().AddToValueOfStat(FreelancerStats.IceborgStats.UltDamage, results.FinalDamage);
