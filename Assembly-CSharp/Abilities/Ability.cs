@@ -2026,8 +2026,9 @@ public class Ability : MonoBehaviour
 #if SERVER
     public virtual void UpdateStatsForActorHit(ActorData caster, ActorData target, ActorHitResults results)
     {
-        if (GameplayUtils.IsPlayerControlled(caster) && GameplayUtils.IsPlayerControlled(target)
-                                                     && caster.GetTeam() != target.GetTeam())
+        if (GameplayUtils.IsPlayerControlled(caster)
+            && GameplayUtils.IsPlayerControlled(target)
+            && caster.GetTeam() != target.GetTeam())
         {
             int currentTurn = GameFlowData.Get().CurrentTurn;
             if (m_actorLastHitTurn.ContainsKey(target))
@@ -2348,9 +2349,13 @@ public class Ability : MonoBehaviour
         if (!canTrigger)
         {
             Ability[] chainAbilities = GetChainAbilities();
-            for (int i = 0; i < chainAbilities.Length && !canTrigger; i++)
+            foreach (Ability chainAbility in chainAbilities)
             {
-                canTrigger = animIndex == (int)chainAbilities[i].GetActionAnimType();
+                if (canTrigger)
+                {
+                    break;
+                }
+                canTrigger = animIndex == (int)chainAbility.GetActionAnimType();
             }
         }
 
@@ -2906,11 +2911,12 @@ public class Ability : MonoBehaviour
             }
         }
 
-        bool shouldApplyEffectOnSelf = effectOnSelf != null && effectOnSelf.m_applyEffect
-                                                            && GameplayRandom.GetUniform() <= chanceToApplyEffect;
+        bool shouldApplyEffectOnSelf = effectOnSelf != null
+                                       && effectOnSelf.m_applyEffect
+                                       && GameplayRandom.GetUniform() <= chanceToApplyEffect;
         bool hasCooldownReduction = cooldownReductions.HasCooldownReduction();
-        bool hasCoinModForAbility =
-            CollectTheCoins.Get() != null && CollectTheCoins.Get().HasModForAbility(ability, caster);
+        bool hasCoinModForAbility = CollectTheCoins.Get() != null
+                                    && CollectTheCoins.Get().HasModForAbility(ability, caster);
         if (shouldApplyEffectOnSelf || hasCooldownReduction || hasCoinModForAbility)
         {
             ActorHitResults actorHitResults;
