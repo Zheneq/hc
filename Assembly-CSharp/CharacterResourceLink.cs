@@ -560,13 +560,27 @@ public class CharacterResourceLink : MonoBehaviour
                     continue;
                 }
 
+#if VANILLA
                 instantiatedAudioResources[audioAssetsLink.GUID] = null;
+#endif
                 IEnumerator e = audioAssetsLink.PreLoadPrefabAsync();
                 do
                 {
                     yield return e.Current;
                 } while (e.MoveNext());
 
+#if !VANILLA
+                // custom
+                // The entry was added before loading, so if the load got cancelled, the entry stayed
+                // and the audio was never loaded again. Another coroutine may have added it in the meantime.
+                if (instantiatedAudioResources.ContainsKey(audioAssetsLink.GUID))
+                {
+                    continue;
+                }
+
+                instantiatedAudioResources[audioAssetsLink.GUID] = null;
+                // end custom
+#endif
                 GameObject audioPrefabsInst = audioAssetsLink.InstantiatePrefab(true);
                 if (audioPrefabsInst != null)
                 {
