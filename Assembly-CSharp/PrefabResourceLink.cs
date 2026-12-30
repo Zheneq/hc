@@ -8,6 +8,10 @@ using Object = UnityEngine.Object;
 public class PrefabResourceLink
 {
 	private static Dictionary<string, SavedResourceLink> s_loadedResourceLinks = new Dictionary<string, SavedResourceLink>();
+#if !VANILLA
+	// added in rogues
+	private static Dictionary<string, ResourceRequest> s_pendingResourceLinks = new Dictionary<string, ResourceRequest>();
+#endif
 	[SerializeField]
 	private string m_resourcePath;
 	[SerializeField]
@@ -68,8 +72,41 @@ public class PrefabResourceLink
 		}
 		else if (!s_loadedResourceLinks.TryGetValue(m_resourcePath, out _))
 		{
+#if !VANILLA
+			// added in rogues
+			if (s_pendingResourceLinks.TryGetValue(m_resourcePath, out ResourceRequest request))
+			{
+				Log.Info($"Waiting for previous invocation of Resources.LoadAsync(\"{m_resourcePath}\") to finish");
+				while (!request.isDone)
+				{
+					yield return null;
+				}
+			}
+			else
+			{
+				request = Resources.LoadAsync(m_resourcePath);
+				s_pendingResourceLinks.Add(m_resourcePath, request);
+				yield return request;
+			}
+
+			// custom
+			// In rogues, only the coroutine that started the request adds the link, so if it gets stopped,
+			// the ones waiting for it end up without the prefab. Here, the first one to resume does it.
+			if (s_pendingResourceLinks.TryGetValue(m_resourcePath, out ResourceRequest pendingRequest)
+			    && pendingRequest == request)
+			{
+				s_pendingResourceLinks.Remove(m_resourcePath);
+			}
+
+			if (s_loadedResourceLinks.ContainsKey(m_resourcePath))
+			{
+				yield break;
+			}
+			// end custom
+#else
 			ResourceRequest request = Resources.LoadAsync(m_resourcePath);
 			yield return request;
+#endif
 			if (request == null || request.asset == null)
 			{
 				Log.Error("Prefab load failed for {0}", m_resourcePath);
@@ -89,6 +126,9 @@ public class PrefabResourceLink
 		{
 			s_loadedResourceLinks.Remove(m_resourcePath);
 		}
+#if !VANILLA
+		s_pendingResourceLinks.Remove(m_resourcePath); // added in rogues
+#endif
 	}
 
 	internal static bool HasLoadedResourceLinkForPath(string resourcePath)
@@ -153,6 +193,9 @@ public class PrefabResourceLink
 	internal static void UnloadAll()
 	{
 		s_loadedResourceLinks.Clear();
+#if !VANILLA
+		s_pendingResourceLinks.Clear(); // added in rogues
+#endif
 	}
 
 	public override string ToString()
