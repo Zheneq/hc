@@ -2461,6 +2461,13 @@ namespace TMPro
 			{
 				return;
 			}
+#if EVOS
+			// custom: the IME handles this key itself while composing, and string positions include the uncommitted composition
+			if (Input.compositionString.Length > 0)
+			{
+				return;
+			}
+#endif
 			if (this.hasSelection)
 			{
 				this.Delete();
@@ -2490,6 +2497,13 @@ namespace TMPro
 			{
 				return;
 			}
+#if EVOS
+			// custom: the IME handles this key itself while composing, and string positions include the uncommitted composition
+			if (Input.compositionString.Length > 0)
+			{
+				return;
+			}
+#endif
 			if (this.hasSelection)
 			{
 				this.Delete();
