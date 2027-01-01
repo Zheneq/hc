@@ -66,6 +66,12 @@ public class ClientUIManager : MonoBehaviour
             }
         }
 		
+        // The game may have been torn down while we were waiting
+        if (HUD_UI.Get() == null)
+        {
+            yield break;
+        }
+
         HUD_UI.Get().m_mainScreenPanel.m_alertDisplay.UpdateExtendedCooldownView();
         HUD_UI.Get().m_mainScreenPanel.m_notificationPanel.UpdateExtendedCooldownView();
 		
