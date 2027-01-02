@@ -1046,6 +1046,11 @@ public class UILandingPageScreen : UIScene
             && !string.IsNullOrEmpty(rewardToUseForDisplay.SpritePath)
                 ? Resources.Load<Sprite>(rewardToUseForDisplay.SpritePath)
                 : null;
+#if EVOS // disable rewards
+        // There are none past the last one, as there are no repeating ones
+        UIManager.SetGameObjectActive(m_charRewardIconImage, rewardToUseForDisplay != null);
+        UIManager.SetGameObjectActive(m_charRewardTooltipObj, rewardToUseForDisplay != null);
+#endif
         m_charRewardTooltipObj.Refresh();
     }
 

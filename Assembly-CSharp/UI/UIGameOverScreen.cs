@@ -1431,7 +1431,18 @@ public class UIGameOverScreen : UIScene
     public static List<SeasonReward> GetAccountRewardsForNextLevel(int currentLevel)
     {
         PersistedAccountData playerAccountData = ClientGameManager.Get().GetPlayerAccountData();
+#if EVOS // disable rewards
+        SeasonTemplate seasonTemplate = SeasonWideData.Get().GetSeasonTemplate(playerAccountData.QuestComponent.ActiveSeason);
+        // The server does not give them
+        if (!seasonTemplate.IsTutorial)
+        {
+            return new List<SeasonReward>();
+        }
+
+        List<SeasonReward> allRewards = seasonTemplate.Rewards.GetAllRewards();
+#else
         List<SeasonReward> allRewards = SeasonWideData.Get().GetSeasonTemplate(playerAccountData.QuestComponent.ActiveSeason).Rewards.GetAllRewards();
+#endif
         List<SeasonReward> nextLevelRewards = new List<SeasonReward>();
         int nextLevel = currentLevel + 1;
         for (int i = 0; i < allRewards.Count; i++)

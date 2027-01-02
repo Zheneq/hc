@@ -461,6 +461,23 @@ public class RewardUtils
             }
         }
 
+#if EVOS // disable rewards
+        // Everything is unlocked from the start, and the server gives no rewards for levels: only equipping mastery styles
+        // takes one
+        if (filterLevels.Contains(GameWideData.Get().MasterySkinUnlockLevel))
+        {
+            rewards.Add(new RewardData
+            {
+                Level = GameWideData.Get().MasterySkinUnlockLevel,
+                Amount = 1,
+                Type = RewardType.System,
+                Name = GetStyleLevelTypeStr(StyleLevelType.Mastery),
+                SpritePath = CharacterColor.GetIconResourceStringForStyleLevelType(StyleLevelType.Mastery)
+            });
+        }
+
+        return rewards;
+#else
         int level;
         for (int j = 0; j < gameBalanceVars.PlayerTitles.Length; j++)
         {
@@ -762,6 +779,7 @@ public class RewardUtils
 
         rewards.Sort((RewardData first, RewardData second) => first.Level - second.Level);
         return rewards;
+#endif
     }
 
     public static bool DidPlayerUnlockPvPQueue(int nextSeasonLevel, bool checkUsingPreviousLevel = false)
@@ -850,6 +868,14 @@ public class RewardUtils
         {
             return rewards;
         }
+
+#if EVOS // disable rewards
+        // The server does not give them
+        if (!seasonTemplate.IsTutorial)
+        {
+            return rewards;
+        }
+#endif
 
         List<SeasonReward> allRewards = seasonTemplate.Rewards.GetAllRewards();
         for (int i = 0; i < allRewards.Count; i++)

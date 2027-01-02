@@ -99,6 +99,10 @@ public class GameWideData : MonoBehaviour
 			list.Add(m_characterResourceLinks[i].CreateUnlockData());
 		}
 		m_gameBalanceVars.characterUnlockData = list.ToArray();
+#if EVOS // disable rewards
+		// The server does not give them
+		m_gameBalanceVars.RepeatingCharacterLevelRewards = new GameBalanceVars.CharacterLevelReward[0];
+#endif
 	}
 
 	private void OnDestroy()
