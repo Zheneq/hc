@@ -498,10 +498,20 @@ public class UIPlayerNavPanel : MonoBehaviour
                 continue;
             }
 
+#if EVOS
+            // The list has other players too, such as everyone online
+            FriendInfo friendInfo;
+            if (!ClientGameManager.Get().FriendList.Friends.TryGetValue(accountID, out friendInfo)
+                || friendInfo.FriendStatus != FriendStatus.Friend)
+            {
+                continue;
+            }
+#else
             if (!ClientGameManager.Get().FriendList.Friends.ContainsKey(accountID))
             {
                 continue;
             }
+#endif
 
             return true;
         }
