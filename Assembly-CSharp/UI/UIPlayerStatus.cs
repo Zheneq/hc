@@ -274,6 +274,17 @@ public class UIPlayerStatus : MonoBehaviour
             return;
         }
 
+#if EVOS
+        // custom: extended view refreshes on its own, don't bring the icons back while HUD is hidden by the hotkey
+        if (isExtendedCooldownViewApplied
+            && UIScreenManager.Get() != null
+            && UIScreenManager.Get().GetHideHUDCompletely())
+        {
+            HideAbilities();
+            return;
+        }
+#endif
+
         int i = 0;
         UIManager.SetGameObjectActive(m_targetingAbilityIconsGrid, true);
         foreach (Ability ability in abilityData.GetAbilitiesAsList())
