@@ -102,6 +102,16 @@ public class GameWideData : MonoBehaviour
 #if EVOS // disable rewards
 		// The server does not give them
 		m_gameBalanceVars.RepeatingCharacterLevelRewards = new GameBalanceVars.CharacterLevelReward[0];
+		// TODO LOW get configuration from the lobby?
+		// As the server's. The other rates are not used here: the results have the XP itself.
+		for (int i = 0; i < m_gameBalanceVars.GameRewardBuckets.Length; i++)
+		{
+			if (i != (int)GameBalanceVars.GameRewardBucketType.NoRewards)
+			{
+				m_gameBalanceVars.GameRewardBuckets[i].XPBonusPerQueueTimeMinute = 50f;
+				m_gameBalanceVars.GameRewardBuckets[i].XPBonusPerQueueTimeMinuteCap = 3000f;
+			}
+		}
 #endif
 	}
 
